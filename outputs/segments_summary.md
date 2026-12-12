@@ -64,42 +64,48 @@ Conversion-rate results are in outputs/segment_effects.csv.
 
 ## B. Targeting policy, chosen on one half, judged on the other
 
-Customers were split 50/50 at random (seed 2008). The rule for each segment (Mens email, Womens email, or no email) was picked on the training half using the lift in spend per customer. The dimension with the best training-half result was then scored on the held-out half.
+Customers were split 50/50 at random (seed 2008). The rule for each segment (Mens email, Womens email, or no email) was picked on the training half using the lift in spend per customer. The dimension with the best training-half gain over Mens-for-all was then scored on the held-out half.
+
+There are 6 versions of each policy, one per segment dimension (zip_code, channel, history_segment, past_buyer_type, newbie, recency_bucket): each version splits customers by that one dimension only.
 
 - **Guarded** policy: segments with fewer than 30 conversions in any arm (training half) fall back to the overall best action on the training half (Mens E-Mail).
 - **Naive** policy: uses every segment's own estimate, however thin. Shown only to illustrate over-fitting.
 
-Guarded policies identical to emailing everyone the Mens email: 6 of 6. Small cells per dimension in the training half are shown below.
+### What the guarded policy tells us
 
-### All dimensions
+In the training half, the No E-Mail group has only 62 buyers in total, and 21 of 22 segment levels have fewer than 30 control buyers. So 6 of 6 guarded versions fell back to Mens-for-all in every segment. That is a sample-size limit, not evidence that the Mens email is best in every segment. The honest finding is that this dataset is too small for reliable segment targeting; the best-supported action is to send the Mens email to everyone.
 
-The dimension is selected by its in-sample gain over Mens-for-all.
+### All dimensions (point estimates)
 
-| policy | dimension | levels | small cells (train) | in-sample incr. per 1,000 | held-out incr. per 1,000 | in-sample vs Mens-all | held-out vs Mens-all | selected |
-|---|---|---|---|---|---|---|---|---|
-| guarded | channel | 3 | 3 | $622.46 | $917.69 | $0.00 | $0.00 |  |
-| guarded | history_segment | 7 | 7 | $621.47 | $915.23 | $0.00 | $0.00 |  |
-| guarded | newbie | 2 | 1 | $622.10 | $918.57 | $0.00 | $0.00 |  |
-| guarded | past_buyer_type | 3 | 3 | $623.02 | $911.13 | $0.00 | $0.00 |  |
-| guarded | recency_bucket | 4 | 4 | $625.36 | $914.31 | $0.00 | $0.00 |  |
-| guarded | zip_code | 3 | 3 | $622.27 | $920.13 | $0.00 | $0.00 | yes |
-| naive | channel | 3 | 3 | $632.84 | $511.85 | $10.38 | -$405.84 |  |
-| naive | history_segment | 7 | 7 | $1,009.82 | $673.40 | $388.35 | -$241.83 | yes |
-| naive | newbie | 2 | 1 | $622.10 | $918.57 | $0.00 | $0.00 |  |
-| naive | past_buyer_type | 3 | 3 | $729.31 | $821.44 | $106.28 | -$89.69 |  |
-| naive | recency_bucket | 4 | 4 | $723.43 | $894.43 | $98.07 | -$19.88 |  |
-| naive | zip_code | 3 | 3 | $715.94 | $701.37 | $93.67 | -$218.76 |  |
+Each policy is scored by averaging its segments, weighted by segment size. Mens-for-all scored the same way differs slightly depending on which dimension's segments are averaged over, so each row shows its own Mens-for-all value. 'vs Mens-all' = policy minus the Mens-all column on the same row (computed from the rounded figures shown).
+
+| policy | dimension | levels | small cells (train) | in-sample: policy | in-sample: Mens-all | in-sample: vs Mens-all | held-out: policy | held-out: Mens-all | held-out: vs Mens-all | selected |
+|---|---|---|---|---|---|---|---|---|---|---|
+| guarded | channel | 3 | 3 | $622.46 | $622.46 | $0.00 | $917.69 | $917.69 | $0.00 |  |
+| guarded | history_segment | 7 | 7 | $621.47 | $621.47 | $0.00 | $915.23 | $915.23 | $0.00 |  |
+| guarded | newbie | 2 | 1 | $622.10 | $622.10 | $0.00 | $918.57 | $918.57 | $0.00 |  |
+| guarded | past_buyer_type | 3 | 3 | $623.02 | $623.02 | $0.00 | $911.13 | $911.13 | $0.00 |  |
+| guarded | recency_bucket | 4 | 4 | $625.36 | $625.36 | $0.00 | $914.31 | $914.31 | $0.00 |  |
+| guarded | zip_code | 3 | 3 | $622.27 | $622.27 | $0.00 | $920.13 | $920.13 | $0.00 | yes |
+| naive | channel | 3 | 3 | $632.84 | $622.46 | $10.38 | $511.85 | $917.69 | -$405.84 |  |
+| naive | history_segment | 7 | 7 | $1,009.82 | $621.47 | $388.35 | $673.40 | $915.23 | -$241.83 | yes |
+| naive | newbie | 2 | 1 | $622.10 | $622.10 | $0.00 | $918.57 | $918.57 | $0.00 |  |
+| naive | past_buyer_type | 3 | 3 | $729.31 | $623.02 | $106.29 | $821.44 | $911.13 | -$89.69 |  |
+| naive | recency_bucket | 4 | 4 | $723.43 | $625.36 | $98.07 | $894.43 | $914.31 | -$19.88 |  |
+| naive | zip_code | 3 | 3 | $715.94 | $622.27 | $93.67 | $701.37 | $920.13 | -$218.76 |  |
+
+Guarded selection is a tie (every version equals Mens-for-all), so the first dimension is shown; the choice carries no meaning.
 
 ### Held-out comparison: guarded (zip_code)
 
-Incremental revenue per 1,000 customers vs emailing no one. Break-even cost uses the held-out half and the assumed 40% margin.
+Incremental revenue per 1,000 customers vs emailing no one. All money figures are point estimates; brackets are 95% bootstrap intervals (1,000 resamples of the held-out half). 'vs Mens-all' is the point estimate minus the Mens-all row. Break-even cost uses the held-out half and the assumed 40% margin.
 
-| strategy | in-sample | held-out (95% CI) | emails per 1,000 | held-out vs Mens-all (95% CI) | break-even cost per email (margin basis) |
-|---|---|---|---|---|---|
-| guarded targeting by zip_code | $622.27 | $920.13 ($527.82 to $1,333.65) | 1,000 | $0.00 ($0.00 to $0.00) | $0.3681 |
-| Email everyone (Mens) | $622.27 | $920.13 ($527.82 to $1,333.65) | 1,000 | $0.00 ($0.00 to $0.00) | $0.3681 |
-| Email everyone (Womens) | $448.19 | $405.18 ($68.46 to $725.74) | 1,000 | -$514.94 (-$939.34 to -$78.08) | $0.1621 |
-| Email no one | $0.00 | $0.00 ($0.00 to $0.00) | 0 | -$920.13 (-$1,333.65 to -$527.82) | n/a |
+| strategy | in-sample (point) | held-out (point) | held-out 95% bootstrap CI | emails per 1,000 | held-out vs Mens-all (point) | vs Mens-all 95% bootstrap CI | break-even cost per email (margin basis) |
+|---|---|---|---|---|---|---|---|
+| guarded targeting by zip_code | $622.27 | $920.13 | $527.82 to $1,333.65 | 1,000 | $0.00 | $0.00 to $0.00 | $0.3681 |
+| Email everyone (Mens) | $622.27 | $920.13 | $527.82 to $1,333.65 | 1,000 | $0.00 | $0.00 to $0.00 | $0.3681 |
+| Email everyone (Womens) | $448.19 | $405.18 | $68.46 to $725.74 | 1,000 | -$514.95 | -$939.34 to -$78.08 | $0.1621 |
+| Email no one | $0.00 | $0.00 | $0.00 to $0.00 | 0 | -$920.13 | -$1,333.65 to -$527.82 | n/a |
 
 Rules:
 
@@ -109,14 +115,14 @@ Rules:
 
 ### Held-out comparison: naive (history_segment)
 
-Incremental revenue per 1,000 customers vs emailing no one. Break-even cost uses the held-out half and the assumed 40% margin.
+Incremental revenue per 1,000 customers vs emailing no one. All money figures are point estimates; brackets are 95% bootstrap intervals (1,000 resamples of the held-out half). 'vs Mens-all' is the point estimate minus the Mens-all row. Break-even cost uses the held-out half and the assumed 40% margin.
 
-| strategy | in-sample | held-out (95% CI) | emails per 1,000 | held-out vs Mens-all (95% CI) | break-even cost per email (margin basis) |
-|---|---|---|---|---|---|
-| naive targeting by history_segment | $1,009.82 | $673.40 ($317.52 to $1,064.37) | 1,000 | -$241.83 (-$550.11 to $66.12) | $0.2694 |
-| Email everyone (Mens) | $621.47 | $915.23 ($504.52 to $1,287.28) | 1,000 | $0.00 ($0.00 to $0.00) | $0.3661 |
-| Email everyone (Womens) | $452.05 | $403.21 ($91.05 to $729.06) | 1,000 | -$512.02 (-$936.51 to -$34.83) | $0.1613 |
-| Email no one | $0.00 | $0.00 ($0.00 to $0.00) | 0 | -$915.23 (-$1,287.28 to -$504.52) | n/a |
+| strategy | in-sample (point) | held-out (point) | held-out 95% bootstrap CI | emails per 1,000 | held-out vs Mens-all (point) | vs Mens-all 95% bootstrap CI | break-even cost per email (margin basis) |
+|---|---|---|---|---|---|---|---|
+| naive targeting by history_segment | $1,009.82 | $673.40 | $317.52 to $1,064.37 | 1,000 | -$241.83 | -$550.11 to $66.12 | $0.2694 |
+| Email everyone (Mens) | $621.47 | $915.23 | $504.52 to $1,287.28 | 1,000 | $0.00 | $0.00 to $0.00 | $0.3661 |
+| Email everyone (Womens) | $452.05 | $403.21 | $91.05 to $729.06 | 1,000 | -$512.02 | -$936.51 to -$34.83 | $0.1613 |
+| Email no one | $0.00 | $0.00 | $0.00 to $0.00 | 0 | -$915.23 | -$1,287.28 to -$504.52 | n/a |
 
 Rules:
 

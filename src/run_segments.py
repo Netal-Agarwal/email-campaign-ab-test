@@ -144,6 +144,10 @@ def evaluate_dimensions(df, is_train, fallback) -> tuple[pd.DataFrame, pd.DataFr
                 "same_as_mens_all": bool((actions == MENS_ARM).all()),
                 "in_sample_incremental_per_1000": ins["incremental_revenue_per_1000_customers"],
                 "held_out_incremental_per_1000": out["incremental_revenue_per_1000_customers"],
+                # Mens-for-all scored with THIS dimension's segment weights,
+                # so policy minus this column is an exact subtraction
+                "in_sample_mens_all_per_1000": ins_mens["incremental_revenue_per_1000_customers"],
+                "held_out_mens_all_per_1000": out_mens["incremental_revenue_per_1000_customers"],
                 "emails_per_1000": ins["emails_per_1000_customers"],
                 "in_sample_vs_mens_all_per_1000":
                     ins["incremental_revenue_per_1000_customers"] - ins_mens["incremental_revenue_per_1000_customers"],
@@ -157,6 +161,7 @@ def evaluate_dimensions(df, is_train, fallback) -> tuple[pd.DataFrame, pd.DataFr
                     "train_lift_mens": train["mean_spend"][i, MENS_ARM] - train["mean_spend"][i, CONTROL_ARM],
                     "train_lift_womens": train["mean_spend"][i, WOMENS_ARM] - train["mean_spend"][i, CONTROL_ARM],
                     "train_min_conversions": int(train["conversions"][i].min()),
+                    "train_control_conversions": int(train["conversions"][i, CONTROL_ARM]),
                     "small_cell_train": bool(small[i]),
                 })
     policies = pd.DataFrame(policy_rows)
@@ -232,7 +237,13 @@ def money(x, d=2):
     return f"{'-' if x < 0 else ''}${abs(x):,.{d}f}"
 
 
-def summary_markdown(eff, policies, rules, holdout, fallback) -> str:
+def money_diff(a, b):
+    """Difference of the two figures AS SHOWN (rounded to cents), so anyone
+    subtracting the numbers in the report gets exactly this answer."""
+    return money(round(a, 2) - round(b, 2))
+
+
+def summary_markdown(eff, policies, rules, holdout, fallback, train_info) -> str:
     spend = eff[eff["metric"] == "spend_per_customer"]
     guarded = policies[policies["policy_type"] == "guarded"]
     n_guarded, n_guarded_same = len(guarded), int(guarded["same_as_mens_all"].sum())
@@ -253,42 +264,67 @@ def summary_markdown(eff, policies, rules, holdout, fallback) -> str:
                  f"{'yes' if r.survives_bh else 'no'} | {'yes' if r.survives_holm else 'no'} | "
                  f"{'yes' if r.small_cell else ''} |")
 
+    # Facts behind the guarded result, all from the training half
+    guarded_rules = rules[rules["policy_type"] == "guarded"]
+    n_levels = len(guarded_rules)
+    n_levels_thin_control = int((guarded_rules["train_control_conversions"] < MIN_CONVERSIONS_PER_ARM).sum())
+
     L += ["", "Conversion-rate results are in outputs/segment_effects.csv.", "",
           "## B. Targeting policy, chosen on one half, judged on the other", "",
           f"Customers were split 50/50 at random (seed {SPLIT_SEED}). The rule for each segment "
           "(Mens email, Womens email, or no email) was picked on the training half using the "
-          "lift in spend per customer. The dimension with the best training-half result was "
-          "then scored on the held-out half.", "",
+          "lift in spend per customer. The dimension with the best training-half gain over "
+          "Mens-for-all was then scored on the held-out half.", "",
+          f"There are {n_guarded} versions of each policy, one per segment dimension "
+          f"({', '.join(SEGMENT_DIMENSIONS)}): each version splits customers by that one "
+          "dimension only.", "",
           f"- **Guarded** policy: segments with fewer than {MIN_CONVERSIONS_PER_ARM} conversions "
           f"in any arm (training half) fall back to the overall best action on the training "
           f"half ({ARM_LABELS[fallback]}).",
           "- **Naive** policy: uses every segment's own estimate, however thin. Shown only to "
           "illustrate over-fitting.", "",
-          f"Guarded policies identical to emailing everyone the Mens email: "
-          f"{n_guarded_same} of {n_guarded}. "
-          f"Small cells per dimension in the training half are shown below.", "",
-          "### All dimensions", "",
-          "The dimension is selected by its in-sample gain over Mens-for-all.", "",
-          "| policy | dimension | levels | small cells (train) | in-sample incr. per 1,000 | held-out incr. per 1,000 | in-sample vs Mens-all | held-out vs Mens-all | selected |",
-          "|---|---|---|---|---|---|---|---|---|"]
+          "### What the guarded policy tells us", "",
+          f"In the training half, the No E-Mail group has only {train_info['control_buyers_train']} "
+          f"buyers in total, and {n_levels_thin_control} of {n_levels} segment levels have fewer "
+          f"than {MIN_CONVERSIONS_PER_ARM} control buyers. So {n_guarded_same} of {n_guarded} "
+          "guarded versions fell back to Mens-for-all in every segment. That is a sample-size "
+          "limit, not evidence that the Mens email is best in every segment. The honest finding "
+          "is that this dataset is too small for reliable segment targeting; the best-supported "
+          "action is to send the Mens email to everyone.", "",
+          "### All dimensions (point estimates)", "",
+          "Each policy is scored by averaging its segments, weighted by segment size. "
+          "Mens-for-all scored the same way differs slightly depending on which dimension's "
+          "segments are averaged over, so each row shows its own Mens-for-all value. "
+          "'vs Mens-all' = policy minus the Mens-all column on the same row "
+          "(computed from the rounded figures shown).", "",
+          "| policy | dimension | levels | small cells (train) | in-sample: policy | in-sample: Mens-all | in-sample: vs Mens-all | held-out: policy | held-out: Mens-all | held-out: vs Mens-all | selected |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in policies.sort_values(["policy_type", "dimension"]).itertuples():
         L.append(f"| {r.policy_type} | {r.dimension} | {r.n_levels} | {r.n_small_cells_train} | "
-                 f"{money(r.in_sample_incremental_per_1000)} | {money(r.held_out_incremental_per_1000)} | "
-                 f"{money(r.in_sample_vs_mens_all_per_1000)} | {money(r.held_out_vs_mens_all_per_1000)} | "
+                 f"{money(r.in_sample_incremental_per_1000)} | {money(r.in_sample_mens_all_per_1000)} | "
+                 f"{money_diff(r.in_sample_incremental_per_1000, r.in_sample_mens_all_per_1000)} | "
+                 f"{money(r.held_out_incremental_per_1000)} | {money(r.held_out_mens_all_per_1000)} | "
+                 f"{money_diff(r.held_out_incremental_per_1000, r.held_out_mens_all_per_1000)} | "
                  f"{'yes' if r.selected else ''} |")
+    L += ["", "Guarded selection is a tie (every version equals Mens-for-all), so the first "
+          "dimension is shown; the choice carries no meaning."]
 
     for sel, grp in holdout.groupby("selected_policy", sort=False):
         L += ["", f"### Held-out comparison: {sel}", "",
-              "Incremental revenue per 1,000 customers vs emailing no one. Break-even cost "
-              f"uses the held-out half and the assumed {ASSUMED_GROSS_MARGIN:.0%} margin.", "",
-              "| strategy | in-sample | held-out (95% CI) | emails per 1,000 | held-out vs Mens-all (95% CI) | break-even cost per email (margin basis) |",
-              "|---|---|---|---|---|---|"]
+              "Incremental revenue per 1,000 customers vs emailing no one. All money figures are "
+              "point estimates; brackets are 95% bootstrap intervals (1,000 resamples of the "
+              "held-out half). 'vs Mens-all' is the point estimate minus the Mens-all row. "
+              f"Break-even cost uses the held-out half and the assumed {ASSUMED_GROSS_MARGIN:.0%} margin.", "",
+              "| strategy | in-sample (point) | held-out (point) | held-out 95% bootstrap CI | emails per 1,000 | held-out vs Mens-all (point) | vs Mens-all 95% bootstrap CI | break-even cost per email (margin basis) |",
+              "|---|---|---|---|---|---|---|---|"]
+        mens_point = grp.loc[grp["strategy"] == "Email everyone (Mens)",
+                             "held_out_incremental_per_1000"].iloc[0]
         for r in grp.itertuples():
             L.append(f"| {r.strategy} | {money(r.in_sample_incremental_per_1000)} | "
-                     f"{money(r.held_out_incremental_per_1000)} ({money(r.held_out_ci_low)} to "
-                     f"{money(r.held_out_ci_high)}) | {r.emails_per_1000:,.0f} | "
-                     f"{money(r.held_out_vs_mens_all_per_1000)} ({money(r.vs_mens_all_ci_low)} to "
-                     f"{money(r.vs_mens_all_ci_high)}) | {money(r.breakeven_cost_per_email_margin_basis, 4)} |")
+                     f"{money(r.held_out_incremental_per_1000)} | {money(r.held_out_ci_low)} to "
+                     f"{money(r.held_out_ci_high)} | {r.emails_per_1000:,.0f} | "
+                     f"{money_diff(r.held_out_incremental_per_1000, mens_point)} | {money(r.vs_mens_all_ci_low)} to "
+                     f"{money(r.vs_mens_all_ci_high)} | {money(r.breakeven_cost_per_email_margin_basis, 4)} |")
         dim = grp["dimension"].iloc[0]
         ptype = grp["policy_type"].iloc[0]
         chosen = rules[(rules["dimension"] == dim) & (rules["policy_type"] == ptype)]
@@ -311,6 +347,8 @@ def main() -> None:
     fallback = overall_best_action(df, is_train)
     policies, rules, cache = evaluate_dimensions(df, is_train, fallback)
     holdout = holdout_table(df, is_train, policies, cache)
+    train_info = {"control_buyers_train": int(
+        df.loc[is_train & (df["arm"] == CONTROL_ARM), "conversion"].sum())}
 
     OUTPUTS_DIR.mkdir(exist_ok=True)
     eff.to_csv(OUTPUTS_DIR / "segment_effects.csv", index=False)
@@ -335,13 +373,21 @@ def main() -> None:
             "split_seed": SPLIT_SEED,
             "n_train": int(is_train.sum()), "n_held_out": int((~is_train).sum()),
             "fallback_action": ARM_LABELS[fallback],
+            "control_buyers_train": train_info["control_buyers_train"],
+            "conclusion": ("Guarded policies fell back to Mens-for-all because there are too few "
+                           "control buyers per segment within a half sample. The dataset is too "
+                           "small for reliable segment targeting; send the Mens email to everyone."),
+            "reporting_note": ("All money figures are point estimates; CIs are bootstrap percentiles. "
+                               "Mens-for-all is scored with each dimension's own segment weights, so "
+                               "it differs slightly by dimension; compare each policy with the "
+                               "Mens-for-all value from the same dimension."),
             "n_bootstrap": N_BOOTSTRAP_POLICY,
             "policies_by_dimension": policies.to_dict(orient="records"),
             "rules": rules.to_dict(orient="records"),
             "held_out_comparison": holdout.to_dict(orient="records"),
         },
     })
-    report = summary_markdown(eff, policies, rules, holdout, fallback)
+    report = summary_markdown(eff, policies, rules, holdout, fallback, train_info)
     (OUTPUTS_DIR / "segments_summary.md").write_text(report, encoding="utf-8")
     print(report)
 

@@ -1,45 +1,45 @@
-dimension,level,policy_type,action,train_lift_mens,train_lift_womens,train_min_conversions,small_cell_train
-zip_code,Rural,guarded,Mens E-Mail,-0.055614911224509345,0.48953542635294867,14,True
-zip_code,Surburban,guarded,Mens E-Mail,0.6803073059177407,0.08901111223785318,25,True
-zip_code,Urban,guarded,Mens E-Mail,0.8139524798410588,0.842808251675713,23,True
-zip_code,Rural,naive,Womens E-Mail,-0.055614911224509345,0.48953542635294867,14,True
-zip_code,Surburban,naive,Mens E-Mail,0.6803073059177407,0.08901111223785318,25,True
-zip_code,Urban,naive,Womens E-Mail,0.8139524798410588,0.842808251675713,23,True
-channel,Multichannel,guarded,Mens E-Mail,1.2006126139241018,1.244187131745579,11,True
-channel,Phone,guarded,Mens E-Mail,0.34292385109019263,-0.07729574713672405,24,True
-channel,Web,guarded,Mens E-Mail,0.737663146612992,0.74910486096899,27,True
-channel,Multichannel,naive,Womens E-Mail,1.2006126139241018,1.244187131745579,11,True
-channel,Phone,naive,Mens E-Mail,0.34292385109019263,-0.07729574713672405,24,True
-channel,Web,naive,Womens E-Mail,0.737663146612992,0.74910486096899,27,True
-history_segment,1) $0 - $100,guarded,Mens E-Mail,0.21466896624563692,0.8603655016083166,18,True
-history_segment,2) $100 - $200,guarded,Mens E-Mail,0.9749883488868114,0.2712811571059895,8,True
-history_segment,3) $200 - $350,guarded,Mens E-Mail,0.7293671672302736,-0.1664196848267877,12,True
-history_segment,4) $350 - $500,guarded,Mens E-Mail,1.6396303239677352,-0.2282581136855213,8,True
-history_segment,5) $500 - $750,guarded,Mens E-Mail,0.16560550162055665,0.9909182211727666,7,True
-history_segment,"6) $750 - $1,000",guarded,Mens E-Mail,2.1970039660401475,0.7859354525600581,1,True
-history_segment,"7) $1,000 +",guarded,Mens E-Mail,-2.7569080234833647,2.0025815808556926,2,True
-history_segment,1) $0 - $100,naive,Womens E-Mail,0.21466896624563692,0.8603655016083166,18,True
-history_segment,2) $100 - $200,naive,Mens E-Mail,0.9749883488868114,0.2712811571059895,8,True
-history_segment,3) $200 - $350,naive,Mens E-Mail,0.7293671672302736,-0.1664196848267877,12,True
-history_segment,4) $350 - $500,naive,Mens E-Mail,1.6396303239677352,-0.2282581136855213,8,True
-history_segment,5) $500 - $750,naive,Womens E-Mail,0.16560550162055665,0.9909182211727666,7,True
-history_segment,"6) $750 - $1,000",naive,Mens E-Mail,2.1970039660401475,0.7859354525600581,1,True
-history_segment,"7) $1,000 +",naive,Womens E-Mail,-2.7569080234833647,2.0025815808556926,2,True
-past_buyer_type,Both,guarded,Mens E-Mail,0.43824327002366315,-0.6506199469338332,13,True
-past_buyer_type,Mens only,guarded,Mens E-Mail,1.005155379966195,0.6316997820703707,21,True
-past_buyer_type,Womens only,guarded,Mens E-Mail,0.28236118196170934,0.5190032646112959,28,True
-past_buyer_type,Both,naive,Mens E-Mail,0.43824327002366315,-0.6506199469338332,13,True
-past_buyer_type,Mens only,naive,Mens E-Mail,1.005155379966195,0.6316997820703707,21,True
-past_buyer_type,Womens only,naive,Womens E-Mail,0.28236118196170934,0.5190032646112959,28,True
-newbie,Existing,guarded,Mens E-Mail,0.4777952962459582,0.21265667868600602,40,False
-newbie,New (last 12 months),guarded,Mens E-Mail,0.7641161767631965,0.6801956923432066,22,True
-newbie,Existing,naive,Mens E-Mail,0.4777952962459582,0.21265667868600602,40,False
-newbie,New (last 12 months),naive,Mens E-Mail,0.7641161767631965,0.6801956923432066,22,True
-recency_bucket,1) 1-3 months,guarded,Mens E-Mail,1.0366080020928843,0.6775831040127873,28,True
-recency_bucket,2) 4-6 months,guarded,Mens E-Mail,0.4344845044802752,0.8782437656573876,19,True
-recency_bucket,3) 7-9 months,guarded,Mens E-Mail,0.08525794915348905,-0.05653190445249634,10,True
-recency_bucket,4) 10-12 months,guarded,Mens E-Mail,0.6984481239262383,0.13596503180506797,5,True
-recency_bucket,1) 1-3 months,naive,Mens E-Mail,1.0366080020928843,0.6775831040127873,28,True
-recency_bucket,2) 4-6 months,naive,Womens E-Mail,0.4344845044802752,0.8782437656573876,19,True
-recency_bucket,3) 7-9 months,naive,Mens E-Mail,0.08525794915348905,-0.05653190445249634,10,True
-recency_bucket,4) 10-12 months,naive,Mens E-Mail,0.6984481239262383,0.13596503180506797,5,True
+dimension,level,policy_type,action,train_lift_mens,train_lift_womens,train_min_conversions,train_control_conversions,small_cell_train
+zip_code,Rural,guarded,Mens E-Mail,-0.055614911224509345,0.48953542635294867,14,14,True
+zip_code,Surburban,guarded,Mens E-Mail,0.6803073059177407,0.08901111223785318,25,25,True
+zip_code,Urban,guarded,Mens E-Mail,0.8139524798410588,0.842808251675713,23,23,True
+zip_code,Rural,naive,Womens E-Mail,-0.055614911224509345,0.48953542635294867,14,14,True
+zip_code,Surburban,naive,Mens E-Mail,0.6803073059177407,0.08901111223785318,25,25,True
+zip_code,Urban,naive,Womens E-Mail,0.8139524798410588,0.842808251675713,23,23,True
+channel,Multichannel,guarded,Mens E-Mail,1.2006126139241018,1.244187131745579,11,11,True
+channel,Phone,guarded,Mens E-Mail,0.34292385109019263,-0.07729574713672405,24,24,True
+channel,Web,guarded,Mens E-Mail,0.737663146612992,0.74910486096899,27,27,True
+channel,Multichannel,naive,Womens E-Mail,1.2006126139241018,1.244187131745579,11,11,True
+channel,Phone,naive,Mens E-Mail,0.34292385109019263,-0.07729574713672405,24,24,True
+channel,Web,naive,Womens E-Mail,0.737663146612992,0.74910486096899,27,27,True
+history_segment,1) $0 - $100,guarded,Mens E-Mail,0.21466896624563692,0.8603655016083166,18,18,True
+history_segment,2) $100 - $200,guarded,Mens E-Mail,0.9749883488868114,0.2712811571059895,8,8,True
+history_segment,3) $200 - $350,guarded,Mens E-Mail,0.7293671672302736,-0.1664196848267877,12,12,True
+history_segment,4) $350 - $500,guarded,Mens E-Mail,1.6396303239677352,-0.2282581136855213,8,11,True
+history_segment,5) $500 - $750,guarded,Mens E-Mail,0.16560550162055665,0.9909182211727666,7,7,True
+history_segment,"6) $750 - $1,000",guarded,Mens E-Mail,2.1970039660401475,0.7859354525600581,1,1,True
+history_segment,"7) $1,000 +",guarded,Mens E-Mail,-2.7569080234833647,2.0025815808556926,2,5,True
+history_segment,1) $0 - $100,naive,Womens E-Mail,0.21466896624563692,0.8603655016083166,18,18,True
+history_segment,2) $100 - $200,naive,Mens E-Mail,0.9749883488868114,0.2712811571059895,8,8,True
+history_segment,3) $200 - $350,naive,Mens E-Mail,0.7293671672302736,-0.1664196848267877,12,12,True
+history_segment,4) $350 - $500,naive,Mens E-Mail,1.6396303239677352,-0.2282581136855213,8,11,True
+history_segment,5) $500 - $750,naive,Womens E-Mail,0.16560550162055665,0.9909182211727666,7,7,True
+history_segment,"6) $750 - $1,000",naive,Mens E-Mail,2.1970039660401475,0.7859354525600581,1,1,True
+history_segment,"7) $1,000 +",naive,Womens E-Mail,-2.7569080234833647,2.0025815808556926,2,5,True
+past_buyer_type,Both,guarded,Mens E-Mail,0.43824327002366315,-0.6506199469338332,13,13,True
+past_buyer_type,Mens only,guarded,Mens E-Mail,1.005155379966195,0.6316997820703707,21,21,True
+past_buyer_type,Womens only,guarded,Mens E-Mail,0.28236118196170934,0.5190032646112959,28,28,True
+past_buyer_type,Both,naive,Mens E-Mail,0.43824327002366315,-0.6506199469338332,13,13,True
+past_buyer_type,Mens only,naive,Mens E-Mail,1.005155379966195,0.6316997820703707,21,21,True
+past_buyer_type,Womens only,naive,Womens E-Mail,0.28236118196170934,0.5190032646112959,28,28,True
+newbie,Existing,guarded,Mens E-Mail,0.4777952962459582,0.21265667868600602,40,40,False
+newbie,New (last 12 months),guarded,Mens E-Mail,0.7641161767631965,0.6801956923432066,22,22,True
+newbie,Existing,naive,Mens E-Mail,0.4777952962459582,0.21265667868600602,40,40,False
+newbie,New (last 12 months),naive,Mens E-Mail,0.7641161767631965,0.6801956923432066,22,22,True
+recency_bucket,1) 1-3 months,guarded,Mens E-Mail,1.0366080020928843,0.6775831040127873,28,28,True
+recency_bucket,2) 4-6 months,guarded,Mens E-Mail,0.4344845044802752,0.8782437656573876,19,19,True
+recency_bucket,3) 7-9 months,guarded,Mens E-Mail,0.08525794915348905,-0.05653190445249634,10,10,True
+recency_bucket,4) 10-12 months,guarded,Mens E-Mail,0.6984481239262383,0.13596503180506797,5,5,True
+recency_bucket,1) 1-3 months,naive,Mens E-Mail,1.0366080020928843,0.6775831040127873,28,28,True
+recency_bucket,2) 4-6 months,naive,Womens E-Mail,0.4344845044802752,0.8782437656573876,19,19,True
+recency_bucket,3) 7-9 months,naive,Mens E-Mail,0.08525794915348905,-0.05653190445249634,10,10,True
+recency_bucket,4) 10-12 months,naive,Mens E-Mail,0.6984481239262383,0.13596503180506797,5,5,True

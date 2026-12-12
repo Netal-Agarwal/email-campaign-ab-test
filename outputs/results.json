@@ -2388,6 +2388,9 @@
     "n_train": 32000,
     "n_held_out": 32000,
     "fallback_action": "Mens E-Mail",
+    "control_buyers_train": 62,
+    "conclusion": "Guarded policies fell back to Mens-for-all because there are too few control buyers per segment within a half sample. The dataset is too small for reliable segment targeting; send the Mens email to everyone.",
+    "reporting_note": "All money figures are point estimates; CIs are bootstrap percentiles. Mens-for-all is scored with each dimension's own segment weights, so it differs slightly by dimension; compare each policy with the Mens-for-all value from the same dimension.",
     "n_bootstrap": 1000,
     "policies_by_dimension": [
       {
@@ -2399,6 +2402,8 @@
         "same_as_mens_all": true,
         "in_sample_incremental_per_1000": 622.2674683778595,
         "held_out_incremental_per_1000": 920.1296869348361,
+        "in_sample_mens_all_per_1000": 622.2674683778595,
+        "held_out_mens_all_per_1000": 920.1296869348361,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 0.0,
         "held_out_vs_mens_all_per_1000": 0.0,
@@ -2413,6 +2418,8 @@
         "same_as_mens_all": false,
         "in_sample_incremental_per_1000": 715.9367944299005,
         "held_out_incremental_per_1000": 701.373226813264,
+        "in_sample_mens_all_per_1000": 622.2674683778595,
+        "held_out_mens_all_per_1000": 920.1296869348361,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 93.66932605204101,
         "held_out_vs_mens_all_per_1000": -218.7564601215721,
@@ -2427,6 +2434,8 @@
         "same_as_mens_all": true,
         "in_sample_incremental_per_1000": 622.457737042143,
         "held_out_incremental_per_1000": 917.689576755502,
+        "in_sample_mens_all_per_1000": 622.457737042143,
+        "held_out_mens_all_per_1000": 917.689576755502,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 0.0,
         "held_out_vs_mens_all_per_1000": 0.0,
@@ -2441,6 +2450,8 @@
         "same_as_mens_all": false,
         "in_sample_incremental_per_1000": 632.8403473541179,
         "held_out_incremental_per_1000": 511.8486239318398,
+        "in_sample_mens_all_per_1000": 622.457737042143,
+        "held_out_mens_all_per_1000": 917.689576755502,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 10.382610311974872,
         "held_out_vs_mens_all_per_1000": -405.8409528236622,
@@ -2455,6 +2466,8 @@
         "same_as_mens_all": true,
         "in_sample_incremental_per_1000": 621.4667191679921,
         "held_out_incremental_per_1000": 915.2301712949578,
+        "in_sample_mens_all_per_1000": 621.4667191679921,
+        "held_out_mens_all_per_1000": 915.2301712949578,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 0.0,
         "held_out_vs_mens_all_per_1000": 0.0,
@@ -2469,6 +2482,8 @@
         "same_as_mens_all": false,
         "in_sample_incremental_per_1000": 1009.8204265441,
         "held_out_incremental_per_1000": 673.4024664826966,
+        "in_sample_mens_all_per_1000": 621.4667191679921,
+        "held_out_mens_all_per_1000": 915.2301712949578,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 388.3537073761079,
         "held_out_vs_mens_all_per_1000": -241.82770481226123,
@@ -2483,6 +2498,8 @@
         "same_as_mens_all": true,
         "in_sample_incremental_per_1000": 623.0242886351347,
         "held_out_incremental_per_1000": 911.1320941671274,
+        "in_sample_mens_all_per_1000": 623.0242886351347,
+        "held_out_mens_all_per_1000": 911.1320941671274,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 0.0,
         "held_out_vs_mens_all_per_1000": 0.0,
@@ -2497,6 +2514,8 @@
         "same_as_mens_all": false,
         "in_sample_incremental_per_1000": 729.3061640051304,
         "held_out_incremental_per_1000": 821.444136377369,
+        "in_sample_mens_all_per_1000": 623.0242886351347,
+        "held_out_mens_all_per_1000": 911.1320941671274,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 106.28187536999576,
         "held_out_vs_mens_all_per_1000": -89.68795778975846,
@@ -2511,6 +2530,8 @@
         "same_as_mens_all": true,
         "in_sample_incremental_per_1000": 622.1010200266463,
         "held_out_incremental_per_1000": 918.5729925527847,
+        "in_sample_mens_all_per_1000": 622.1010200266463,
+        "held_out_mens_all_per_1000": 918.5729925527847,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 0.0,
         "held_out_vs_mens_all_per_1000": 0.0,
@@ -2525,6 +2546,8 @@
         "same_as_mens_all": true,
         "in_sample_incremental_per_1000": 622.1010200266463,
         "held_out_incremental_per_1000": 918.5729925527847,
+        "in_sample_mens_all_per_1000": 622.1010200266463,
+        "held_out_mens_all_per_1000": 918.5729925527847,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 0.0,
         "held_out_vs_mens_all_per_1000": 0.0,
@@ -2539,6 +2562,8 @@
         "same_as_mens_all": true,
         "in_sample_incremental_per_1000": 625.3620387806035,
         "held_out_incremental_per_1000": 914.3104412508707,
+        "in_sample_mens_all_per_1000": 625.3620387806035,
+        "held_out_mens_all_per_1000": 914.3104412508707,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 0.0,
         "held_out_vs_mens_all_per_1000": 0.0,
@@ -2553,6 +2578,8 @@
         "same_as_mens_all": false,
         "in_sample_incremental_per_1000": 723.4328355007457,
         "held_out_incremental_per_1000": 894.4341660331456,
+        "in_sample_mens_all_per_1000": 625.3620387806035,
+        "held_out_mens_all_per_1000": 914.3104412508707,
         "emails_per_1000": 1000.0,
         "in_sample_vs_mens_all_per_1000": 98.0707967201422,
         "held_out_vs_mens_all_per_1000": -19.876275217725038,
@@ -2568,6 +2595,7 @@
         "train_lift_mens": -0.055614911224509345,
         "train_lift_womens": 0.48953542635294867,
         "train_min_conversions": 14,
+        "train_control_conversions": 14,
         "small_cell_train": true
       },
       {
@@ -2578,6 +2606,7 @@
         "train_lift_mens": 0.6803073059177407,
         "train_lift_womens": 0.08901111223785318,
         "train_min_conversions": 25,
+        "train_control_conversions": 25,
         "small_cell_train": true
       },
       {
@@ -2588,6 +2617,7 @@
         "train_lift_mens": 0.8139524798410588,
         "train_lift_womens": 0.842808251675713,
         "train_min_conversions": 23,
+        "train_control_conversions": 23,
         "small_cell_train": true
       },
       {
@@ -2598,6 +2628,7 @@
         "train_lift_mens": -0.055614911224509345,
         "train_lift_womens": 0.48953542635294867,
         "train_min_conversions": 14,
+        "train_control_conversions": 14,
         "small_cell_train": true
       },
       {
@@ -2608,6 +2639,7 @@
         "train_lift_mens": 0.6803073059177407,
         "train_lift_womens": 0.08901111223785318,
         "train_min_conversions": 25,
+        "train_control_conversions": 25,
         "small_cell_train": true
       },
       {
@@ -2618,6 +2650,7 @@
         "train_lift_mens": 0.8139524798410588,
         "train_lift_womens": 0.842808251675713,
         "train_min_conversions": 23,
+        "train_control_conversions": 23,
         "small_cell_train": true
       },
       {
@@ -2628,6 +2661,7 @@
         "train_lift_mens": 1.2006126139241018,
         "train_lift_womens": 1.244187131745579,
         "train_min_conversions": 11,
+        "train_control_conversions": 11,
         "small_cell_train": true
       },
       {
@@ -2638,6 +2672,7 @@
         "train_lift_mens": 0.34292385109019263,
         "train_lift_womens": -0.07729574713672405,
         "train_min_conversions": 24,
+        "train_control_conversions": 24,
         "small_cell_train": true
       },
       {
@@ -2648,6 +2683,7 @@
         "train_lift_mens": 0.737663146612992,
         "train_lift_womens": 0.74910486096899,
         "train_min_conversions": 27,
+        "train_control_conversions": 27,
         "small_cell_train": true
       },
       {
@@ -2658,6 +2694,7 @@
         "train_lift_mens": 1.2006126139241018,
         "train_lift_womens": 1.244187131745579,
         "train_min_conversions": 11,
+        "train_control_conversions": 11,
         "small_cell_train": true
       },
       {
@@ -2668,6 +2705,7 @@
         "train_lift_mens": 0.34292385109019263,
         "train_lift_womens": -0.07729574713672405,
         "train_min_conversions": 24,
+        "train_control_conversions": 24,
         "small_cell_train": true
       },
       {
@@ -2678,6 +2716,7 @@
         "train_lift_mens": 0.737663146612992,
         "train_lift_womens": 0.74910486096899,
         "train_min_conversions": 27,
+        "train_control_conversions": 27,
         "small_cell_train": true
       },
       {
@@ -2688,6 +2727,7 @@
         "train_lift_mens": 0.21466896624563692,
         "train_lift_womens": 0.8603655016083166,
         "train_min_conversions": 18,
+        "train_control_conversions": 18,
         "small_cell_train": true
       },
       {
@@ -2698,6 +2738,7 @@
         "train_lift_mens": 0.9749883488868114,
         "train_lift_womens": 0.2712811571059895,
         "train_min_conversions": 8,
+        "train_control_conversions": 8,
         "small_cell_train": true
       },
       {
@@ -2708,6 +2749,7 @@
         "train_lift_mens": 0.7293671672302736,
         "train_lift_womens": -0.1664196848267877,
         "train_min_conversions": 12,
+        "train_control_conversions": 12,
         "small_cell_train": true
       },
       {
@@ -2718,6 +2760,7 @@
         "train_lift_mens": 1.6396303239677352,
         "train_lift_womens": -0.2282581136855213,
         "train_min_conversions": 8,
+        "train_control_conversions": 11,
         "small_cell_train": true
       },
       {
@@ -2728,6 +2771,7 @@
         "train_lift_mens": 0.16560550162055665,
         "train_lift_womens": 0.9909182211727666,
         "train_min_conversions": 7,
+        "train_control_conversions": 7,
         "small_cell_train": true
       },
       {
@@ -2738,6 +2782,7 @@
         "train_lift_mens": 2.1970039660401475,
         "train_lift_womens": 0.7859354525600581,
         "train_min_conversions": 1,
+        "train_control_conversions": 1,
         "small_cell_train": true
       },
       {
@@ -2748,6 +2793,7 @@
         "train_lift_mens": -2.7569080234833647,
         "train_lift_womens": 2.0025815808556926,
         "train_min_conversions": 2,
+        "train_control_conversions": 5,
         "small_cell_train": true
       },
       {
@@ -2758,6 +2804,7 @@
         "train_lift_mens": 0.21466896624563692,
         "train_lift_womens": 0.8603655016083166,
         "train_min_conversions": 18,
+        "train_control_conversions": 18,
         "small_cell_train": true
       },
       {
@@ -2768,6 +2815,7 @@
         "train_lift_mens": 0.9749883488868114,
         "train_lift_womens": 0.2712811571059895,
         "train_min_conversions": 8,
+        "train_control_conversions": 8,
         "small_cell_train": true
       },
       {
@@ -2778,6 +2826,7 @@
         "train_lift_mens": 0.7293671672302736,
         "train_lift_womens": -0.1664196848267877,
         "train_min_conversions": 12,
+        "train_control_conversions": 12,
         "small_cell_train": true
       },
       {
@@ -2788,6 +2837,7 @@
         "train_lift_mens": 1.6396303239677352,
         "train_lift_womens": -0.2282581136855213,
         "train_min_conversions": 8,
+        "train_control_conversions": 11,
         "small_cell_train": true
       },
       {
@@ -2798,6 +2848,7 @@
         "train_lift_mens": 0.16560550162055665,
         "train_lift_womens": 0.9909182211727666,
         "train_min_conversions": 7,
+        "train_control_conversions": 7,
         "small_cell_train": true
       },
       {
@@ -2808,6 +2859,7 @@
         "train_lift_mens": 2.1970039660401475,
         "train_lift_womens": 0.7859354525600581,
         "train_min_conversions": 1,
+        "train_control_conversions": 1,
         "small_cell_train": true
       },
       {
@@ -2818,6 +2870,7 @@
         "train_lift_mens": -2.7569080234833647,
         "train_lift_womens": 2.0025815808556926,
         "train_min_conversions": 2,
+        "train_control_conversions": 5,
         "small_cell_train": true
       },
       {
@@ -2828,6 +2881,7 @@
         "train_lift_mens": 0.43824327002366315,
         "train_lift_womens": -0.6506199469338332,
         "train_min_conversions": 13,
+        "train_control_conversions": 13,
         "small_cell_train": true
       },
       {
@@ -2838,6 +2892,7 @@
         "train_lift_mens": 1.005155379966195,
         "train_lift_womens": 0.6316997820703707,
         "train_min_conversions": 21,
+        "train_control_conversions": 21,
         "small_cell_train": true
       },
       {
@@ -2848,6 +2903,7 @@
         "train_lift_mens": 0.28236118196170934,
         "train_lift_womens": 0.5190032646112959,
         "train_min_conversions": 28,
+        "train_control_conversions": 28,
         "small_cell_train": true
       },
       {
@@ -2858,6 +2914,7 @@
         "train_lift_mens": 0.43824327002366315,
         "train_lift_womens": -0.6506199469338332,
         "train_min_conversions": 13,
+        "train_control_conversions": 13,
         "small_cell_train": true
       },
       {
@@ -2868,6 +2925,7 @@
         "train_lift_mens": 1.005155379966195,
         "train_lift_womens": 0.6316997820703707,
         "train_min_conversions": 21,
+        "train_control_conversions": 21,
         "small_cell_train": true
       },
       {
@@ -2878,6 +2936,7 @@
         "train_lift_mens": 0.28236118196170934,
         "train_lift_womens": 0.5190032646112959,
         "train_min_conversions": 28,
+        "train_control_conversions": 28,
         "small_cell_train": true
       },
       {
@@ -2888,6 +2947,7 @@
         "train_lift_mens": 0.4777952962459582,
         "train_lift_womens": 0.21265667868600602,
         "train_min_conversions": 40,
+        "train_control_conversions": 40,
         "small_cell_train": false
       },
       {
@@ -2898,6 +2958,7 @@
         "train_lift_mens": 0.7641161767631965,
         "train_lift_womens": 0.6801956923432066,
         "train_min_conversions": 22,
+        "train_control_conversions": 22,
         "small_cell_train": true
       },
       {
@@ -2908,6 +2969,7 @@
         "train_lift_mens": 0.4777952962459582,
         "train_lift_womens": 0.21265667868600602,
         "train_min_conversions": 40,
+        "train_control_conversions": 40,
         "small_cell_train": false
       },
       {
@@ -2918,6 +2980,7 @@
         "train_lift_mens": 0.7641161767631965,
         "train_lift_womens": 0.6801956923432066,
         "train_min_conversions": 22,
+        "train_control_conversions": 22,
         "small_cell_train": true
       },
       {
@@ -2928,6 +2991,7 @@
         "train_lift_mens": 1.0366080020928843,
         "train_lift_womens": 0.6775831040127873,
         "train_min_conversions": 28,
+        "train_control_conversions": 28,
         "small_cell_train": true
       },
       {
@@ -2938,6 +3002,7 @@
         "train_lift_mens": 0.4344845044802752,
         "train_lift_womens": 0.8782437656573876,
         "train_min_conversions": 19,
+        "train_control_conversions": 19,
         "small_cell_train": true
       },
       {
@@ -2948,6 +3013,7 @@
         "train_lift_mens": 0.08525794915348905,
         "train_lift_womens": -0.05653190445249634,
         "train_min_conversions": 10,
+        "train_control_conversions": 10,
         "small_cell_train": true
       },
       {
@@ -2958,6 +3024,7 @@
         "train_lift_mens": 0.6984481239262383,
         "train_lift_womens": 0.13596503180506797,
         "train_min_conversions": 5,
+        "train_control_conversions": 5,
         "small_cell_train": true
       },
       {
@@ -2968,6 +3035,7 @@
         "train_lift_mens": 1.0366080020928843,
         "train_lift_womens": 0.6775831040127873,
         "train_min_conversions": 28,
+        "train_control_conversions": 28,
         "small_cell_train": true
       },
       {
@@ -2978,6 +3046,7 @@
         "train_lift_mens": 0.4344845044802752,
         "train_lift_womens": 0.8782437656573876,
         "train_min_conversions": 19,
+        "train_control_conversions": 19,
         "small_cell_train": true
       },
       {
@@ -2988,6 +3057,7 @@
         "train_lift_mens": 0.08525794915348905,
         "train_lift_womens": -0.05653190445249634,
         "train_min_conversions": 10,
+        "train_control_conversions": 10,
         "small_cell_train": true
       },
       {
@@ -2998,6 +3068,7 @@
         "train_lift_mens": 0.6984481239262383,
         "train_lift_womens": 0.13596503180506797,
         "train_min_conversions": 5,
+        "train_control_conversions": 5,
         "small_cell_train": true
       }
     ],
