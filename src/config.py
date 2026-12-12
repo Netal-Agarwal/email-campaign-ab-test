@@ -43,3 +43,16 @@ SRM_ALPHA = 0.001
 # |standardised mean difference| below 0.1 is a widely used rule of thumb
 # for "groups are balanced on this attribute".
 SMD_THRESHOLD = 0.1
+# Significance level for the main tests (judged on Holm-adjusted p-values)
+ALPHA = 0.05
+# Bootstrap settings: fixed seed so results are identical on every run
+N_BOOTSTRAP = 10_000
+BOOTSTRAP_SEED = 42
+
+# --- Business ASSUMPTIONS (not in the data; change them to suit) ---
+# The dataset has no cost or margin information. These are placeholders
+# so the ROI maths can be shown; every output labels them as assumed.
+ASSUMED_COST_PER_EMAIL = 0.10   # dollars per email sent (creative, platform, list costs)
+ASSUMED_GROSS_MARGIN = 0.40     # share of revenue kept after cost of goods
+# Range of email costs for the ROI sensitivity table
+COST_SENSITIVITY = [0.01, 0.05, 0.10, 0.25, 0.50]

@@ -1,0 +1,11 @@
+comparison,comparison_key,assumed_cost_per_email,assumed_gross_margin,net_profit_per_1000,roi
+Mens E-Mail vs No E-Mail,mens_vs_control,0.01,0.4,297.9308623578147,29.79308623578147
+Mens E-Mail vs No E-Mail,mens_vs_control,0.05,0.4,257.9308623578147,5.158617247156294
+Mens E-Mail vs No E-Mail,mens_vs_control,0.1,0.4,207.9308623578147,2.079308623578147
+Mens E-Mail vs No E-Mail,mens_vs_control,0.25,0.4,57.9308623578147,0.2317234494312588
+Mens E-Mail vs No E-Mail,mens_vs_control,0.5,0.4,-192.0691376421853,-0.3841382752843706
+Womens E-Mail vs No E-Mail,womens_vs_control,0.01,0.4,159.7648863746387,15.97648863746387
+Womens E-Mail vs No E-Mail,womens_vs_control,0.05,0.4,119.7648863746387,2.3952977274927743
+Womens E-Mail vs No E-Mail,womens_vs_control,0.1,0.4,69.7648863746387,0.697648863746387
+Womens E-Mail vs No E-Mail,womens_vs_control,0.25,0.4,-80.2351136253613,-0.32094045450144515
+Womens E-Mail vs No E-Mail,womens_vs_control,0.5,0.4,-330.2351136253613,-0.6604702272507226
