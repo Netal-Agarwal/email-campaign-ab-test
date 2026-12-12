@@ -13,7 +13,7 @@ python-dotenv>=1.0
 requests>=2.31
 
 # App and AI memo
-streamlit>=1.30
+streamlit>=1.68
 google-genai>=1.0
 groq>=0.9
 
