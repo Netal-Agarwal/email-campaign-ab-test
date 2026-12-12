@@ -1,0 +1,93 @@
+{
+  "n_customers": 64000,
+  "srm": {
+    "observed": [
+      21307,
+      21387,
+      21306
+    ],
+    "expected": [
+      21333.333333333332,
+      21333.333333333332,
+      21333.333333333332
+    ],
+    "chi2": 0.20253125000000002,
+    "dof": 2,
+    "p_value": 0.9036929575604196,
+    "groups": [
+      "Mens E-Mail",
+      "Womens E-Mail",
+      "No E-Mail"
+    ],
+    "alpha": 0.001,
+    "srm_detected": false
+  },
+  "balance": {
+    "smd_threshold": 0.1,
+    "n_smd_checks": 54,
+    "n_smd_above_threshold": 0,
+    "max_abs_smd": 0.016899120365944938,
+    "max_abs_smd_covariate": "channel=Phone",
+    "max_abs_smd_comparison": "Mens E-Mail vs Womens E-Mail",
+    "n_overall_tests": 8,
+    "n_overall_tests_p_below_0_05": 0,
+    "overall_tests": [
+      {
+        "covariate": "mens",
+        "test": "chi-square",
+        "statistic": 0.795994458797745,
+        "dof": 2,
+        "p_value": 0.6716638885721589
+      },
+      {
+        "covariate": "womens",
+        "test": "chi-square",
+        "statistic": 0.6325216388374404,
+        "dof": 2,
+        "p_value": 0.7288693221012423
+      },
+      {
+        "covariate": "newbie",
+        "test": "chi-square",
+        "statistic": 0.13686799114871678,
+        "dof": 2,
+        "p_value": 0.9338550966386445
+      },
+      {
+        "covariate": "zip_code",
+        "test": "chi-square",
+        "statistic": 2.8719422089251405,
+        "dof": 4,
+        "p_value": 0.5794791381657298
+      },
+      {
+        "covariate": "channel",
+        "test": "chi-square",
+        "statistic": 3.6324016175409097,
+        "dof": 4,
+        "p_value": 0.45803390781197906
+      },
+      {
+        "covariate": "history_segment",
+        "test": "chi-square",
+        "statistic": 13.153291572293611,
+        "dof": 12,
+        "p_value": 0.3579979967183696
+      },
+      {
+        "covariate": "recency",
+        "test": "Kruskal-Wallis",
+        "statistic": 0.4610938793827576,
+        "dof": 2,
+        "p_value": 0.7940991593579207
+      },
+      {
+        "covariate": "history",
+        "test": "Kruskal-Wallis",
+        "statistic": 0.810225039194585,
+        "dof": 2,
+        "p_value": 0.6669017671183382
+      }
+    ]
+  }
+}

@@ -21,3 +21,25 @@ EXPECTED_COLUMNS = [
     "visit", "conversion", "spend",
 ]
 EXPECTED_ROWS = 64_000
+
+# Experiment groups (values of the 'segment' column)
+CONTROL = "No E-Mail"
+MENS = "Mens E-Mail"
+WOMENS = "Womens E-Mail"
+GROUPS = [MENS, WOMENS, CONTROL]
+
+# The three comparisons we care about: (treatment, baseline)
+COMPARISONS = [(MENS, CONTROL), (WOMENS, CONTROL), (MENS, WOMENS)]
+
+# Pre-experiment customer attributes (set before the emails were sent)
+NUMERIC_COVARIATES = ["recency", "history"]
+BINARY_COVARIATES = ["mens", "womens", "newbie"]
+CATEGORICAL_COVARIATES = ["zip_code", "channel", "history_segment"]
+
+# --- Analysis conventions (chosen thresholds, NOT facts from the data) ---
+# SRM alarm level: a strict cut-off is common because with big samples
+# a real mismatch gives a tiny p-value, and we don't want false alarms.
+SRM_ALPHA = 0.001
+# |standardised mean difference| below 0.1 is a widely used rule of thumb
+# for "groups are balanced on this attribute".
+SMD_THRESHOLD = 0.1
