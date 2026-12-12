@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "n_numbers_checked": 38,
+  "n_numbers_checked": 30,
   "n_mismatches": 0,
   "mismatches": [],
   "checked": [
@@ -11,62 +11,14 @@
       "matched": true
     },
     {
-      "text": "40%",
-      "value": 40.0,
+      "text": "64,000",
+      "value": 64000.0,
       "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "18.28%",
-      "value": 18.28,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "1.25%",
-      "value": 1.25,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "10.62%",
-      "value": 10.62,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "0.57%",
-      "value": 0.57,
-      "decimals": 2,
       "matched": true
     },
     {
       "text": "$1.42",
       "value": 1.42,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "$0.65",
-      "value": 0.65,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "$0.77",
-      "value": 0.77,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "15.14%",
-      "value": 15.14,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "0.88%",
-      "value": 0.88,
       "decimals": 2,
       "matched": true
     },
@@ -77,15 +29,33 @@
       "matched": true
     },
     {
+      "text": "$0.65",
+      "value": 0.65,
+      "decimals": 2,
+      "matched": true
+    },
+    {
       "text": "$0.35",
       "value": 0.35,
       "decimals": 2,
       "matched": true
     },
     {
-      "text": "40%",
-      "value": 40.0,
+      "text": "95%",
+      "value": 95.0,
       "decimals": 0,
+      "matched": true
+    },
+    {
+      "text": "$0.03",
+      "value": 0.03,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "$0.66",
+      "value": 0.66,
+      "decimals": 2,
       "matched": true
     },
     {
@@ -107,6 +77,12 @@
       "matched": true
     },
     {
+      "text": "40%",
+      "value": 40.0,
+      "decimals": 0,
+      "matched": true
+    },
+    {
       "text": "2979%",
       "value": 2979.0,
       "decimals": 0,
@@ -115,18 +91,6 @@
     {
       "text": "$0.01",
       "value": 0.01,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "516%",
-      "value": 516.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "$0.05",
-      "value": 0.05,
       "decimals": 2,
       "matched": true
     },
@@ -143,39 +107,21 @@
       "matched": true
     },
     {
-      "text": "23%",
-      "value": 23.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "$0.25",
-      "value": 0.25,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "$0.50",
-      "value": 0.5,
-      "decimals": 2,
-      "matched": true
-    },
-    {
       "text": "$0.10",
       "value": 0.1,
       "decimals": 2,
       "matched": true
     },
     {
-      "text": "1,000",
-      "value": 1000.0,
+      "text": "$208",
+      "value": 208.0,
       "decimals": 0,
       "matched": true
     },
     {
-      "text": "$207.93",
-      "value": 207.93,
-      "decimals": 2,
+      "text": "1,000",
+      "value": 1000.0,
+      "decimals": 0,
       "matched": true
     },
     {
@@ -209,9 +155,9 @@
       "matched": true
     },
     {
-      "text": "$388.35",
-      "value": 388.35,
-      "decimals": 2,
+      "text": "$388",
+      "value": 388.0,
+      "decimals": 0,
       "matched": true
     },
     {
@@ -221,9 +167,15 @@
       "matched": true
     },
     {
-      "text": "$241.83",
-      "value": 241.83,
-      "decimals": 2,
+      "text": "$242",
+      "value": 242.0,
+      "decimals": 0,
+      "matched": true
+    },
+    {
+      "text": "1,000",
+      "value": 1000.0,
+      "decimals": 0,
       "matched": true
     },
     {
@@ -236,10 +188,7 @@
   "payload_numbers_checked": 76,
   "payload_mismatches": [],
   "style_warnings": [],
-  "semantic_warnings": [
-    "mentions 'gender' (Mens/Womens = merchandise, not recipient): \"Customer gender is not in the data.\"",
-    "mentions 'gender' (Mens/Womens = merchandise, not recipient): \"\"Mens\" and \"Womens\" mean the merchandise featured, not recipient gender.\""
-  ],
+  "semantic_warnings": [],
   "source": {
     "kind": "llm",
     "provider": "gemini",

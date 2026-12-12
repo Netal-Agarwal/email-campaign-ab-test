@@ -110,3 +110,10 @@ def test_semantic_warnings():
     assert any("proven" in x for x in w)
     assert any("gender" in x for x in w)
     assert semantic_warnings("Send the Mens email to everyone.") == []
+
+
+def test_gender_disclaimer_is_not_flagged():
+    from memo_validator import semantic_warnings
+    assert semantic_warnings("Customer gender is not in the data.") == []
+    assert semantic_warnings('"Mens" means the merchandise featured, not recipient gender.') == []
+    assert len(semantic_warnings("We should segment customers by gender.")) == 1

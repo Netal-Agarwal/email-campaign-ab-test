@@ -3,27 +3,31 @@
 # Memo: the e-mail campaign test
 
 ## Summary
-Send the men's merchandise email to all customers. The 2008 test showed that both emails lifted visits, orders and spend, but the men's merchandise email performed best. At an assumed 40% margin, it is profitable across normal delivery costs. The data was too small for reliable targeting, so blanket sending is best.
+
+Send the email featuring men's merchandise to all customers. The 2008 test showed that marketing emails increased visits, purchases, and revenue. The men's merchandise email produced more revenue than the women's merchandise email. Attempting to target specific customer groups is not recommended, as the test data was too small for reliable targeting.
 
 ## What we found
-The test showed the men's merchandise email achieved an 18.28% visit rate and a 1.25% conversion rate, compared to 10.62% and 0.57% without email. Spend per customer was $1.42 against $0.65 for no email (a $0.77 difference). 
 
-The women's merchandise email produced a 15.14% visit rate, a 0.88% conversion rate and $1.08 spend per customer. In a direct comparison, the men's email beat the women's email by $0.35 in spend per customer. 
+The test showed that both emails lifted visits, purchases, and spend over two weeks across 64,000 randomised customers. Men's merchandise emails produced $1.42 in spend per customer, compared to $1.08 for women's merchandise emails and $0.65 with no email.
 
-Spend per buyer is descriptive only, not an email effect, because the campaign changes which customers buy.
+The men's email is better than the women's email, but the size of its advantage is uncertain. The spend-per-customer difference between them was $0.35, with a 95% interval of $0.03 to $0.66. Spend per buyer is descriptive only, not an effect of the email.
 
 ## Is it worth sending?
-Yes. Gross margin and cost per email are assumptions, not data. At an assumed 40% margin, the break-even cost per email is $0.31 for the men's email and $0.17 for the women's email. 
 
-Looking at a range of costs, return on email spend for the men's email at an assumed 40% margin is 2979% at $0.01, 516% at $0.05, 208% at $0.10, 23% at $0.25, and -38% at $0.50. Under a pessimistic stress-test cost of $0.10, net profit per 1,000 emails is $207.93 at an assumed 40% margin.
+The campaign is worth sending if the cost per email stays below the break-even ($0.31 for the men's email, $0.17 for the women's) at an assumed 40% margin.
+
+Sending cost and gross margin are assumptions, not data. For the men's email, the return on email spend at an assumed 40% margin is 2979% at a $0.01 cost per email and 208% at $0.10. Under a pessimistic stress test of a $0.10 cost per email, the men's email generates $208 net profit per 1,000 emails at an assumed 40% margin.
 
 ## Who should get it?
-Send the email to everyone. Segment findings are exploratory. We analysed 88 segment tests across customer groups (this is a count of tests, not segments). While 25 tests passed Holm correction, 48 tests rested on too few buyers to trust. With only 62 no-email buyers in the selection sample, the data was too small for reliable targeting. 
 
-Custom rules over-fit the past behaviour of customers. One spend rule beat universal delivery by $388.35 per 1,000 customers initially, but fell short by $241.83 on fresh customers.
+We advise sending to all customers rather than segmenting. Every segment finding is exploratory. We analysed 88 tests across customer groups. While 25 tests remained significant after strict adjustment, 48 tests rested on too few buyers to trust. There were only 62 no-email buyers in the targeting half.
+
+Segment rules tended to over-fit past behaviour. For example, a rule based on past spend beat emailing everyone by $388 per 1,000 customers in development, but fell short by $242 per 1,000 on fresh customers. The data was too small for reliable targeting.
 
 ## Recommendation
-Send the men's merchandise email to the whole customer list. Avoid segmentation until confirmed by a larger test programme.
+
+Adopt a policy of sending to all customers using the men's merchandise email. Avoid selective customer targeting until fresh tests can evaluate subgroup behaviour.
 
 ## Caveats
-Customer gender is not in the data. "Mens" and "Womens" mean the merchandise featured, not recipient gender. Segment findings are exploratory, not certain. All financial returns depend on an assumed 40% margin and assumed email costs.
+
+The 40% gross margin and sending costs are assumptions, not data. Men's and women's describe the merchandise displayed, not recipient gender. Segment findings are exploratory, not proof, because many tests were examined.

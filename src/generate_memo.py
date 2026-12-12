@@ -52,6 +52,19 @@ Writing rules:
   the range of email costs, and call the stress test pessimistic.
 - Describe every segment finding as exploratory. Do not use "proven" or
   "guaranteed".
+- Never give a yes/no verdict before its condition. Under "Is it worth
+  sending?" write it as a condition, e.g. "worth sending if the cost per
+  email stays below the break-even ($X for the men's email, $Y for the
+  women's) at an assumed {margin} margin", using the fact sheet's figures.
+- No vague cost phrases such as "normal costs". Call it "cost per email" or
+  "sending cost", never "delivery cost".
+- In the ROI paragraph give the break-even cost plus at most two example
+  costs from the fact sheet; do not list the full range (it is in the app).
+- For the men's vs women's comparison, quote the 95% interval of the
+  spend-per-customer difference from the fact sheet and say plainly that the
+  men's email is better but the size of its advantage is uncertain.
+- Use plain phrases: "emailing everyone" or "sending to all customers",
+  never "universal delivery", "blanket sending" or similar.
 - Be precise with counts: "tests" are not "segments".
 
 Number rules (strict, the memo is checked automatically):
@@ -115,7 +128,7 @@ All of these held up after correcting for running several tests ({test['Multiple
 
 ## Is it worth sending?
 
-The data has no cost or margin figures, so we assume a {margin} gross margin. On that basis the Mens email pays for itself at any cost below {_first(em, 'Break-even')} per email, and the Womens email below {_first(ew, 'Break-even')}. Per 1,000 emails, the Mens email brings {_first(em, 'Extra revenue')} of extra revenue. Bulk email usually costs far less than these break-even levels. Even at a deliberately pessimistic {stress} per email, the Mens email still nets {_first(em, 'Net profit').split(' (')[0]} per 1,000 at an assumed {margin} margin.
+The data has no cost or margin figures, so we assume a {margin} gross margin. On that basis the Mens email pays for itself at any cost below {_first(em, 'Break-even')} per email, and the Womens email below {_first(ew, 'Break-even')}. Per 1,000 emails, the Mens email brings {_first(em, 'Extra revenue')} of extra revenue. Even at a deliberately pessimistic {stress} per email, the Mens email still nets {_first(em, 'Net profit').split(' (')[0]} per 1,000 at an assumed {margin} margin.
 
 ## Who should get it?
 

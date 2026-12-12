@@ -124,6 +124,7 @@ def style_warnings(text: str) -> list[str]:
 
 
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+|\n+")
+TARGETING_RE = re.compile(r"\b(target\w*|segment\w*|personali[sz]\w*|tailor\w*|split by|send\w* to (men|women))\b")
 
 
 def semantic_warnings(text: str) -> list[str]:
@@ -138,8 +139,10 @@ def semantic_warnings(text: str) -> list[str]:
                 warnings.append(f"over-strong word '{word}': \"{sentence}\"")
         if re.search(r"\bprofitab(le|ility)\b", low) and "assum" not in low:
             warnings.append(f"'profitable' without the word 'assumed': \"{sentence}\"")
-        if re.search(r"\bgender\b", low):
-            warnings.append(f"mentions 'gender' (Mens/Womens = merchandise, not recipient): \"{sentence}\"")
+        # Only a problem when gender is linked to targeting; a disclaimer
+        # such as "gender is not in the data" is fine
+        if re.search(r"\bgender\b", low) and TARGETING_RE.search(low):
+            warnings.append(f"links 'gender' to targeting (Mens/Womens = merchandise, not recipient): \"{sentence}\"")
     return warnings
 
 
