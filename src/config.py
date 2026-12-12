@@ -96,6 +96,10 @@ FIXED_ENROLMENT_MONTHS = [6, 12]
 # The design we recommend at the top of experiment_design.md
 RECOMMENDED_SPLIT = "80/20"
 RECOMMENDED_MDE_PP = 0.01
+# ASSUMED share of product revenue Olist keeps (margin / commission). Not in
+# the data; same placeholder as Phase 4, used only to show how the affordable
+# offer cost drops once margin is applied.
+OLIST_ASSUMED_MARGIN = 0.40
 # Olist project folder (read-only), for the median repeat-order value that
 # the Olist memo used. Override with OLIST_PROJECT_DIR in .env if it moves.
 OLIST_PROJECT_DIR = Path(os.getenv("OLIST_PROJECT_DIR", "D:/Projects/olist-retention-analysis"))
@@ -103,11 +107,12 @@ OLIST_IMPACT_CSV = OLIST_PROJECT_DIR / "outputs" / "phase4" / "q09_05_impact_sec
 
 # --- Phase 7: AI memo ---
 # Provider and model names can be overridden in .env. Defaults checked against
-# the Gemini and Groq model docs in Dec 2026: gemini-3.5-flash-lite is badged
-# Stable and recommended for new projects; openai/gpt-oss-120b is a Groq
+# the Gemini and Groq model docs in Dec 2026: gemini-3.8-flash is badged Stable
+# with no deprecation date (and wrote clearer memos than gemini-3.5-flash-lite,
+# also Stable, which is a good cheaper fallback); openai/gpt-oss-120b is a Groq
 # production model with self-serve pricing.
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 # Facts about the dataset that are not computed results but may appear in the
 # memo (documented in the dataset description, not invented)

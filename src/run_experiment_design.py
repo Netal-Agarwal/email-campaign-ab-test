@@ -19,7 +19,7 @@ import pandas as pd
 
 from config import (ALPHA, DAYS_PER_MONTH, DESIGN_MDES_PP, DESIGN_POWER, DESIGN_SPLITS,
                     FIXED_ENROLMENT_MONTHS, FOLLOW_UP_DAYS, OUTPUTS_DIR,
-                    RECOMMENDED_MDE_PP, RECOMMENDED_SPLIT)
+                    OLIST_ASSUMED_MARGIN, RECOMMENDED_MDE_PP, RECOMMENDED_SPLIT)
 from power_utils import enrolment_months, minimum_detectable_effect, required_sample_size
 from results_store import update_results
 
@@ -139,9 +139,12 @@ def recommended_design(sizes: pd.DataFrame, inflows: dict, src: dict) -> dict:
             "extra_repeat_orders_per_month": extra_repeaters_per_month,
             "median_repeat_order_value_brl": median_value,
             "approx_extra_monthly_revenue_brl": extra_repeaters_per_month * median_value,
-            # Revenue the +1 pt lift brings per contacted customer = the most
-            # the offer can cost per customer before it stops paying (revenue basis)
-            "max_offer_cost_per_customer_brl": RECOMMENDED_MDE_PP * median_value,
+            # Revenue the +1 pt lift brings per contacted customer: an UPPER
+            # limit on offer cost, because it ignores margin / commission
+            "max_offer_cost_per_customer_revenue_basis_brl": RECOMMENDED_MDE_PP * median_value,
+            "assumed_margin": OLIST_ASSUMED_MARGIN,
+            "max_offer_cost_per_customer_at_assumed_margin_brl":
+                RECOMMENDED_MDE_PP * median_value * OLIST_ASSUMED_MARGIN,
             "note": src["median_repeat_order_value"]["note"],
         },
     }
@@ -176,9 +179,11 @@ def recommended_markdown(rec: dict) -> list[str]:
         f"Olist memo's median repeat-order value of R${v['median_repeat_order_value_brl']:,.2f}, that is "
         f"roughly R${v['approx_extra_monthly_revenue_brl']:,.0f} of extra product revenue a month, "
         "before offer costs.",
-        f"- So the offer's cost per contacted customer must stay below about "
-        f"R${v['max_offer_cost_per_customer_brl']:,.2f}, the revenue a +{rec['mde_pp']:g} point lift "
-        "brings in per customer (before margin).",
+        f"- Revenue-based upper limit on the offer's cost: about "
+        f"R${v['max_offer_cost_per_customer_revenue_basis_brl']:,.2f} per contacted customer, the revenue "
+        f"a +{rec['mde_pp']:g} point lift brings in per customer. The affordable cost is lower once "
+        f"margin or commission is taken out: at an assumed {v['assumed_margin']:.0%} margin (not in "
+        f"the data), about R${v['max_offer_cost_per_customer_at_assumed_margin_brl']:,.2f} per customer.",
         "- Approximate: it uses the median (not the mean) second-visit value of all 180-day "
         "repeaters, not just high-value customers, and product revenue only.", "",
         "The full tables follow.", ""]

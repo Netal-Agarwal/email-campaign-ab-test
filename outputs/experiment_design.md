@@ -19,7 +19,7 @@ Why this design:
 **Is +1 point worth it?** (approximate)
 
 - If the offer went to every eligible customer, +1 point at the main inflow means about 25.6 extra repeat orders a month. At the Olist memo's median repeat-order value of R$89.90, that is roughly R$2,303 of extra product revenue a month, before offer costs.
-- So the offer's cost per contacted customer must stay below about R$0.90, the revenue a +1 point lift brings in per customer (before margin).
+- Revenue-based upper limit on the offer's cost: about R$0.90 per contacted customer, the revenue a +1 point lift brings in per customer. The affordable cost is lower once margin or commission is taken out: at an assumed 40% margin (not in the data), about R$0.36 per customer.
 - Approximate: it uses the median (not the mean) second-visit value of all 180-day repeaters, not just high-value customers, and product revenue only.
 
 The full tables follow.

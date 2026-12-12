@@ -43,9 +43,15 @@ Writing rules:
   do not copy the fact sheet's labels word for word.
 - The retailer ran the test in 2008; we analysed it. Say "the test showed",
   not "we ran".
-- Do not say outright that emailing is profitable: that depends on the
-  assumed cost and margin. Lead with the break-even cost per email, then
+- "Mens" and "Womens" are the merchandise featured in each email, not the
+  recipient's gender. Customers were assigned at random and gender is not
+  in the data, so never talk about targeting by gender.
+- Every profit, return or ROI statement must include the words
+  "at an assumed {margin} margin". Never call the email "profitable"
+  without that condition. Lead with the break-even cost per email, then
   the range of email costs, and call the stress test pessimistic.
+- Describe every segment finding as exploratory. Do not use "proven" or
+  "guaranteed".
 - Be precise with counts: "tests" are not "segments".
 
 Number rules (strict, the memo is checked automatically):
@@ -72,6 +78,12 @@ FACT SHEET
 """
 
 
+def system_prompt(payload: dict) -> str:
+    """Fill the assumed margin into the prompt from the payload (not typed in)."""
+    margin = payload["Is it worth sending?"]["Gross margin"].split(",")[0]
+    return SYSTEM_PROMPT.format(margin=margin)
+
+
 # ---------- Template fallback (no API key) ----------
 
 def _first(d: dict, starts: str):
@@ -89,7 +101,7 @@ def template_memo(p: dict) -> str:
     stress = worth["Pessimistic stress-test cost per email"].split(",")[0]
     return f"""## Summary
 
-Both emails brought in more visits, purchases and revenue than sending nothing, and the Mens email did best. Send the Mens email to everyone on the list. The data is not big enough to pick out particular customer groups with confidence.
+Both emails brought in more visits, purchases and revenue than sending nothing, and the Mens email (featuring men's merchandise) did best. Send the Mens email to everyone on the list. The data is not big enough to pick out particular customer groups with confidence.
 
 ## What we found
 
@@ -103,11 +115,11 @@ All of these held up after correcting for running several tests ({test['Multiple
 
 ## Is it worth sending?
 
-The data has no cost or margin figures, so we assume a {margin} gross margin. On that basis the Mens email pays for itself at any cost below {_first(em, 'Break-even')} per email, and the Womens email below {_first(ew, 'Break-even')}. Per 1,000 emails, the Mens email brings {_first(em, 'Extra revenue')} of extra revenue. Bulk email usually costs far less than these break-even levels. Even at a deliberately pessimistic {stress} per email, the Mens email still nets {_first(em, 'Net profit').split(' (')[0]} per 1,000.
+The data has no cost or margin figures, so we assume a {margin} gross margin. On that basis the Mens email pays for itself at any cost below {_first(em, 'Break-even')} per email, and the Womens email below {_first(ew, 'Break-even')}. Per 1,000 emails, the Mens email brings {_first(em, 'Extra revenue')} of extra revenue. Bulk email usually costs far less than these break-even levels. Even at a deliberately pessimistic {stress} per email, the Mens email still nets {_first(em, 'Net profit').split(' (')[0]} per 1,000 at an assumed {margin} margin.
 
 ## Who should get it?
 
-We ran {_first(who, 'Segment tests run')} segment tests. This was exploratory, and some differences will be chance. When targets were chosen on one half of the customers and checked on the other half, no targeting rule beat sending the Mens email to everyone. For example, a rule picking the best email for each past-spend band {_first(who, 'Over-fitting example')}. There were too few buyers per segment for reliable targeting.
+We ran {_first(who, 'Segment tests run')} exploratory segment tests. Because they are exploratory, and some differences will be chance. When targets were chosen on one half of the customers and checked on the other half, no targeting rule beat sending the Mens email to everyone. For example, a rule picking the best email for each past-spend band {_first(who, 'Over-fitting example')}. There were too few buyers per segment for reliable targeting.
 
 ## Recommendation
 
@@ -151,6 +163,8 @@ def write_outputs(memo: str, source: dict, validation: dict, payload: dict) -> N
         lines.append("")
     lines += ["## Style warnings (not a failure)", ""]
     lines += [f"- {w}" for w in v["style_warnings"]] or ["- none"]
+    lines += ["", "## Wording warnings (not a failure)", ""]
+    lines += [f"- {w}" for w in v["semantic_warnings"]] or ["- none"]
     lines += ["", "## Every number checked", "", "| as written | matched |", "|---|---|"]
     lines += [f"| {c['text']} | {'yes' if c['matched'] else 'NO'} |" for c in v["checked"]]
     (REPORTS_DIR / "ai_memo_validation.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -162,7 +176,7 @@ def main() -> None:
     user = USER_PROMPT.format(fact_sheet=to_fact_sheet(payload))
 
     try:
-        out = generate(SYSTEM_PROMPT, user)
+        out = generate(system_prompt(payload), user)
         memo = out["text"]
         source = {"kind": "llm", "provider": out["provider"], "model": out["model"],
                   "label": f"{out['provider']} ({out['model']})"}
@@ -185,6 +199,8 @@ def main() -> None:
           f"{len(validation['payload_mismatches'])} mismatches)")
     for w in validation["style_warnings"]:
         print(f"  style warning: {w}")
+    for w in validation["semantic_warnings"]:
+        print(f"  wording warning: {w}")
 
     if validation["status"] != "PASS":
         print("\n================ MEMO (NOT APPROVED) ================\n")

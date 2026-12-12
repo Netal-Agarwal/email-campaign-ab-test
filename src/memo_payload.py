@@ -96,6 +96,10 @@ def build_payload(results: dict) -> dict:
         "The test": {
             "Data": results["meta"]["dataset"],
             "Customers": f"{results['meta']['n_customers']:,}, randomly split into three groups",
+            "What 'Mens' and 'Womens' mean": (
+                "the merchandise featured in the email (men's or women's merchandise), NOT the "
+                "recipient's gender. Customers were assigned to emails at random, and gender is "
+                "not in the data."),
             "Group sizes": ", ".join(f"{g} {int(gm[g]['customers']):,}" for g in groups),
             "Outcomes tracked for": f"{MEMO_CONTEXT_FACTS['tracking_period_weeks']} weeks after the email",
             "Was the split fair?": (

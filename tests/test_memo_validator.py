@@ -99,3 +99,14 @@ def test_unknown_provider_rejected(monkeypatch):
     monkeypatch.setattr(llm_client, "LLM_PROVIDER", "nope")
     with pytest.raises(ValueError):
         llm_client.generate("system", "user")
+
+
+def test_semantic_warnings():
+    from memo_validator import semantic_warnings
+    text = ("The email is profitable. At an assumed 40% margin it is profitable. "
+            "This is proven. Avoid targeting by gender.")
+    w = semantic_warnings(text)
+    assert sum("'profitable' without" in x for x in w) == 1   # only the unconditional one
+    assert any("proven" in x for x in w)
+    assert any("gender" in x for x in w)
+    assert semantic_warnings("Send the Mens email to everyone.") == []

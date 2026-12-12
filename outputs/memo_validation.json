@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "n_numbers_checked": 62,
+  "n_numbers_checked": 38,
   "n_mismatches": 0,
   "mismatches": [],
   "checked": [
@@ -11,153 +11,81 @@
       "matched": true
     },
     {
-      "text": "2",
-      "value": 2.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "21,307",
-      "value": 21307.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "21,387",
-      "value": 21387.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "21,306",
-      "value": 21306.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "18.28%",
-      "value": 18.28,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "10.62%",
-      "value": 10.62,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "1.25%",
-      "value": 1.25,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "0.57%",
-      "value": 0.57,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "$1.42",
-      "value": 1.42,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "$0.65",
-      "value": 0.65,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "15.14%",
-      "value": 15.14,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "10.62%",
-      "value": 10.62,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "0.88%",
-      "value": 0.88,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "0.57%",
-      "value": 0.57,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "$1.08",
-      "value": 1.08,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "$0.65",
-      "value": 0.65,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "18.28%",
-      "value": 18.28,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "15.14%",
-      "value": 15.14,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "1.25%",
-      "value": 1.25,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "0.88%",
-      "value": 0.88,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "$1.42",
-      "value": 1.42,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "$1.08",
-      "value": 1.08,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "9",
-      "value": 9.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
       "text": "40%",
       "value": 40.0,
       "decimals": 0,
       "matched": true
     },
     {
-      "text": "$0.10",
-      "value": 0.1,
+      "text": "18.28%",
+      "value": 18.28,
       "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "1.25%",
+      "value": 1.25,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "10.62%",
+      "value": 10.62,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "0.57%",
+      "value": 0.57,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "$1.42",
+      "value": 1.42,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "$0.65",
+      "value": 0.65,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "$0.77",
+      "value": 0.77,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "15.14%",
+      "value": 15.14,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "0.88%",
+      "value": 0.88,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "$1.08",
+      "value": 1.08,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "$0.35",
+      "value": 0.35,
+      "decimals": 2,
+      "matched": true
+    },
+    {
+      "text": "40%",
+      "value": 40.0,
+      "decimals": 0,
       "matched": true
     },
     {
@@ -173,27 +101,9 @@
       "matched": true
     },
     {
-      "text": "$769.83",
-      "value": 769.83,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "1,000",
-      "value": 1000.0,
+      "text": "40%",
+      "value": 40.0,
       "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "1,000",
-      "value": 1000.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "$207.93",
-      "value": 207.93,
-      "decimals": 2,
       "matched": true
     },
     {
@@ -251,75 +161,27 @@
       "matched": true
     },
     {
-      "text": "$424.41",
-      "value": 424.41,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "1,000",
-      "value": 1000.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "1,000",
-      "value": 1000.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "$69.76",
-      "value": 69.76,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "1598%",
-      "value": 1598.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "$0.01",
-      "value": 0.01,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "240%",
-      "value": 240.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "$0.05",
-      "value": 0.05,
-      "decimals": 2,
-      "matched": true
-    },
-    {
-      "text": "70%",
-      "value": 70.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
       "text": "$0.10",
       "value": 0.1,
       "decimals": 2,
       "matched": true
     },
     {
-      "text": "$0.25",
-      "value": 0.25,
+      "text": "1,000",
+      "value": 1000.0,
+      "decimals": 0,
+      "matched": true
+    },
+    {
+      "text": "$207.93",
+      "value": 207.93,
       "decimals": 2,
       "matched": true
     },
     {
-      "text": "$0.50",
-      "value": 0.5,
-      "decimals": 2,
+      "text": "40%",
+      "value": 40.0,
+      "decimals": 0,
       "matched": true
     },
     {
@@ -331,12 +193,6 @@
     {
       "text": "25",
       "value": 25.0,
-      "decimals": 0,
-      "matched": true
-    },
-    {
-      "text": "57",
-      "value": 57.0,
       "decimals": 0,
       "matched": true
     },
@@ -371,8 +227,8 @@
       "matched": true
     },
     {
-      "text": "1,000",
-      "value": 1000.0,
+      "text": "40%",
+      "value": 40.0,
       "decimals": 0,
       "matched": true
     }
@@ -380,11 +236,15 @@
   "payload_numbers_checked": 76,
   "payload_mismatches": [],
   "style_warnings": [],
+  "semantic_warnings": [
+    "mentions 'gender' (Mens/Womens = merchandise, not recipient): \"Customer gender is not in the data.\"",
+    "mentions 'gender' (Mens/Womens = merchandise, not recipient): \"\"Mens\" and \"Womens\" mean the merchandise featured, not recipient gender.\""
+  ],
   "source": {
     "kind": "llm",
     "provider": "gemini",
-    "model": "gemini-3.5-flash-lite",
-    "label": "gemini (gemini-3.5-flash-lite)"
+    "model": "gemini-3.8-flash",
+    "label": "gemini (gemini-3.8-flash)"
   },
   "generated_on": "2026-12-12"
 }

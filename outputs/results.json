@@ -4860,7 +4860,9 @@
         "extra_repeat_orders_per_month": 25.62,
         "median_repeat_order_value_brl": 89.9,
         "approx_extra_monthly_revenue_brl": 2303.2380000000003,
-        "max_offer_cost_per_customer_brl": 0.899,
+        "max_offer_cost_per_customer_revenue_basis_brl": 0.899,
+        "assumed_margin": 0.4,
+        "max_offer_cost_per_customer_at_assumed_margin_brl": 0.35960000000000003,
         "note": "Median second-visit product value of all 180-day repeaters (not specific to high-value customers); product revenue only, no freight or margin."
       }
     },

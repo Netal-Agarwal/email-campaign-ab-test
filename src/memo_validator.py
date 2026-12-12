@@ -14,7 +14,9 @@ number with d decimal places matches if it equals the source rounded to d
 places (tolerance half a unit in the last place). So "$770" matches
 "$769.83", but "$780" does not.
 
-Style checks (em dashes, American spellings, buzzwords) are warnings only.
+Style checks (em dashes, American spellings, buzzwords, length) and light
+semantic checks (over-strong words, unconditional profit claims, 'gender')
+are warnings only.
 """
 
 import re
@@ -121,6 +123,26 @@ def style_warnings(text: str) -> list[str]:
     return warnings
 
 
+SENTENCE_RE = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def semantic_warnings(text: str) -> list[str]:
+    """Light wording checks, sentence by sentence (warnings, not failures):
+    over-strong claims, profit claims without the assumption, and 'gender'
+    (Mens/Womens are the merchandise in the email, not the recipient)."""
+    warnings = []
+    for sentence in (s.strip() for s in SENTENCE_RE.split(text) if s.strip()):
+        low = sentence.lower()
+        for word in ("proven", "guaranteed"):
+            if re.search(rf"\b{word}\b", low):
+                warnings.append(f"over-strong word '{word}': \"{sentence}\"")
+        if re.search(r"\bprofitab(le|ility)\b", low) and "assum" not in low:
+            warnings.append(f"'profitable' without the word 'assumed': \"{sentence}\"")
+        if re.search(r"\bgender\b", low):
+            warnings.append(f"mentions 'gender' (Mens/Womens = merchandise, not recipient): \"{sentence}\"")
+    return warnings
+
+
 def validate_memo(memo: str, payload: dict, results: dict) -> dict:
     # Step 1: memo numbers against the payload (display units, no x100)
     payload_numbers = collect_source_numbers(payload)
@@ -144,4 +166,5 @@ def validate_memo(memo: str, payload: dict, results: dict) -> dict:
         "payload_numbers_checked": len(payload_checked),
         "payload_mismatches": payload_bad,
         "style_warnings": style_warnings(memo),
+        "semantic_warnings": semantic_warnings(memo),
     }

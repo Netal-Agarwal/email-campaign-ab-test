@@ -8,6 +8,7 @@
   "The test": {
     "Data": "Hillstrom MineThatData E-Mail Analytics Challenge (2008)",
     "Customers": "64,000, randomly split into three groups",
+    "What 'Mens' and 'Womens' mean": "the merchandise featured in the email (men's or women's merchandise), NOT the recipient's gender. Customers were assigned to emails at random, and gender is not in the data.",
     "Group sizes": "Mens E-Mail 21,307, Womens E-Mail 21,387, No E-Mail 21,306",
     "Outcomes tracked for": "2 weeks after the email",
     "Was the split fair?": "yes: group sizes were as planned and the groups looked alike on past behaviour",
