@@ -25,7 +25,7 @@ import json
 import pandas as pd
 from sqlalchemy import text
 
-from config import OUTPUTS_DIR, SQL_DIR
+from config import OLIST_IMPACT_CSV, OUTPUTS_DIR, SQL_DIR
 from db import get_olist_readonly_engine
 from results_store import to_builtin
 
@@ -129,6 +129,18 @@ def monthly_inflow(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     }
 
 
+def median_repeat_order_value() -> dict:
+    """Read (read-only) the median repeat-order value the Olist memo used."""
+    row = pd.read_csv(OLIST_IMPACT_CSV).iloc[0]
+    return {
+        "value_brl": float(row["median_second_visit_value"]),
+        "n_second_visits": int(row["n_second_visits"]),
+        "source": "Olist project outputs/phase4/q09_05_impact_second_purchase_campaign.csv",
+        "note": ("Median second-visit product value of all 180-day repeaters (not specific to "
+                 "high-value customers); product revenue only, no freight or margin."),
+    }
+
+
 def main() -> None:
     engine = get_olist_readonly_engine()
     with engine.connect() as conn:
@@ -140,6 +152,7 @@ def main() -> None:
     monthly, inflow = monthly_inflow(df)
 
     out = to_builtin({"checks": checks, "baseline": base, "inflow": inflow,
+                      "median_repeat_order_value": median_repeat_order_value(),
                       "definitions": {"contact_day": CONTACT_DAY,
                                       "repeat_window_days_from_first_order": REPEAT_WINDOW_DAYS,
                                       "cohort": "first purchase 2017-01-01 to 2018-03-04 (Olist eligible_180d)"}})

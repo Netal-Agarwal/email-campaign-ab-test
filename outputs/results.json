@@ -4828,6 +4828,42 @@
         "total_duration_months": 16.928131416837783
       }
     ],
+    "recommended_design": {
+      "split": "80/20",
+      "mde_pp": 1.0,
+      "baseline": 0.014048941738212204,
+      "target_rate": 0.024048941738212204,
+      "n_campaign": 7207,
+      "n_holdout": 1802,
+      "n_total": 9009,
+      "main": {
+        "inflow": 2562.0,
+        "enrolment_months": 3.5163934426229506,
+        "total_duration_months": 8.444524859460733
+      },
+      "slower": {
+        "inflow": 1806.9473684210527,
+        "enrolment_months": 4.9857567284166375,
+        "total_duration_months": 9.91388814525442
+      },
+      "compare_splits_enrolment_months": {
+        "50/50": 2.250585480093677,
+        "80/20": 3.5163934426229506,
+        "90/10": 6.250975800156128
+      },
+      "compare_splits_total_months": {
+        "50/50": 7.178716896931459,
+        "80/20": 8.444524859460733,
+        "90/10": 11.179107216993911
+      },
+      "value_check": {
+        "extra_repeat_orders_per_month": 25.62,
+        "median_repeat_order_value_brl": 89.9,
+        "approx_extra_monthly_revenue_brl": 2303.2380000000003,
+        "max_offer_cost_per_customer_brl": 0.899,
+        "note": "Median second-visit product value of all 180-day repeaters (not specific to high-value customers); product revenue only, no freight or margin."
+      }
+    },
     "limitations": [
       "The R$109.90 high-value threshold comes from the Olist RFM scoring on the full historical data (Jan 2017 to Aug 2018), so it uses information a live campaign would not have had at the start. In practice, fix the threshold from past data before the test begins.",
       "July 2018 inflow may be slightly off: those customers reach day 30 in August 2018, and the last weeks of the Olist extract are incomplete.",

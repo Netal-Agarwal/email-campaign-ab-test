@@ -1,0 +1,73 @@
+{
+  "context": {
+    "dataset_year": 2008,
+    "tracking_period_weeks": 2,
+    "per_n_emails": 1000,
+    "confidence_level_pct": 95
+  },
+  "The test": {
+    "Data": "Hillstrom MineThatData E-Mail Analytics Challenge (2008)",
+    "Customers": "64,000, randomly split into three groups",
+    "Group sizes": "Mens E-Mail 21,307, Womens E-Mail 21,387, No E-Mail 21,306",
+    "Outcomes tracked for": "2 weeks after the email",
+    "Was the split fair?": "yes: group sizes were as planned and the groups looked alike on past behaviour",
+    "Multiple testing": "Holm correction across 9 tests"
+  },
+  "Mens email vs no email": {
+    "Visit rate: Mens email vs no email": "18.28% vs 10.62%",
+    "Visit rate difference (95% interval)": "7.66 percentage points (7.00 percentage points to 8.32 percentage points)",
+    "Conversion rate: Mens email vs no email": "1.25% vs 0.57%",
+    "Conversion rate difference (95% interval)": "0.68 percentage points (0.50 percentage points to 0.86 percentage points)",
+    "Spend per customer: Mens email vs no email": "$1.42 vs $0.65",
+    "Spend per customer difference (95% interval)": "$0.77 ($0.49 to $1.05)",
+    "Spend difference, Holm-adjusted p-value": "below 0.001",
+    "All three differences significant after Holm correction": "yes"
+  },
+  "Womens email vs no email": {
+    "Visit rate: Womens email vs no email": "15.14% vs 10.62%",
+    "Visit rate difference (95% interval)": "4.52 percentage points (3.89 percentage points to 5.16 percentage points)",
+    "Conversion rate: Womens email vs no email": "0.88% vs 0.57%",
+    "Conversion rate difference (95% interval)": "0.31 percentage points (0.15 percentage points to 0.47 percentage points)",
+    "Spend per customer: Womens email vs no email": "$1.08 vs $0.65",
+    "Spend per customer difference (95% interval)": "$0.42 ($0.17 to $0.68)",
+    "Spend difference, Holm-adjusted p-value": "0.002",
+    "All three differences significant after Holm correction": "yes"
+  },
+  "Mens email vs Womens email": {
+    "Visit rate: Mens email vs Womens email": "18.28% vs 15.14%",
+    "Visit rate difference (95% interval)": "3.14 percentage points (2.43 percentage points to 3.84 percentage points)",
+    "Conversion rate: Mens email vs Womens email": "1.25% vs 0.88%",
+    "Conversion rate difference (95% interval)": "0.37 percentage points (0.17 percentage points to 0.56 percentage points)",
+    "Spend per customer: Mens email vs Womens email": "$1.42 vs $1.08",
+    "Spend per customer difference (95% interval)": "$0.35 ($0.03 to $0.66)",
+    "Spend difference, Holm-adjusted p-value": "0.030",
+    "All three differences significant after Holm correction": "yes"
+  },
+  "Spend per buyer": "Descriptive only, not a causal comparison. Buyers are not a randomised group: the email itself changes who converts (it may tip extra, perhaps lower-spending, customers into buying), so comparing average basket size between groups can be biased. Use spend per customer for the revenue effect.",
+  "Is it worth sending?": {
+    "Gross margin": "40%, ASSUMED (not in the data)",
+    "Pessimistic stress-test cost per email": "$0.10, ASSUMED and deliberately high",
+    "Mens E-Mail": {
+      "Break-even cost per email at the assumed margin (sending pays below this)": "$0.31",
+      "Extra revenue per 1,000 emails (95% interval)": "$769.83 ($485.66 to $1,053.70)",
+      "Return on email spend at different assumed costs per email": "2979% at $0.01, 516% at $0.05, 208% at $0.10, 23% at $0.25, -38% at $0.50",
+      "Net profit per 1,000 emails at the pessimistic stress-test cost (95% interval)": "$207.93 ($94.26 to $321.48)"
+    },
+    "Womens E-Mail": {
+      "Break-even cost per email at the assumed margin (sending pays below this)": "$0.17",
+      "Extra revenue per 1,000 emails (95% interval)": "$424.41 ($174.70 to $680.21)",
+      "Return on email spend at different assumed costs per email": "1598% at $0.01, 240% at $0.05, 70% at $0.10, -32% at $0.25, -66% at $0.50",
+      "Net profit per 1,000 emails at the pessimistic stress-test cost (95% interval)": "$69.76 (-$30.12 to $172.08)"
+    }
+  },
+  "Who should get it?": {
+    "Segment tests run (each segment level x 2 emails x 2 metrics; this is a count of tests, not segments)": 88,
+    "Tests still significant after the strict Holm correction": 25,
+    "Tests significant after the gentler Benjamini-Hochberg correction": 57,
+    "Tests resting on too few buyers to trust": 48,
+    "No-email buyers in the half of customers used to choose targets": 62,
+    "Over-fitting example: a rule picking the best email for each past-spend band": "on the customers it was built from it beat 'Mens email to everyone' by $388.35 per 1,000 customers; on fresh customers it fell short of it by $241.83 per 1,000 customers",
+    "Conclusion": "Guarded policies fell back to Mens-for-all because there are too few control buyers per segment within a half sample. The dataset is too small for reliable segment targeting; send the Mens email to everyone.",
+    "Caution": "Exploratory: many subgroups were tested, so some apparent differences will be chance findings. Treat segment results as ideas to confirm in a new test, not as proof."
+  }
+}

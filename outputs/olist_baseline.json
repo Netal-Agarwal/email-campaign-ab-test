@@ -25,6 +25,12 @@
     "min_month": 308,
     "max_month": 2770
   },
+  "median_repeat_order_value": {
+    "value_brl": 89.9,
+    "n_second_visits": 1112,
+    "source": "Olist project outputs/phase4/q09_05_impact_second_purchase_campaign.csv",
+    "note": "Median second-visit product value of all 180-day repeaters (not specific to high-value customers); product revenue only, no freight or margin."
+  },
   "definitions": {
     "contact_day": 30,
     "repeat_window_days_from_first_order": 180,

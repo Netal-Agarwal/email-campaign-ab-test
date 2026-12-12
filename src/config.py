@@ -1,9 +1,13 @@
 """Shared paths and constants, so every script points at the same files."""
 
+import os
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 # Project root = the folder that contains src/
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env")  # so optional settings below can be overridden
 
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
@@ -89,3 +93,27 @@ DESIGN_SPLITS = {"50/50": 0.50, "80/20": 0.80, "90/10": 0.90}
 FOLLOW_UP_DAYS = 150          # day-30 contact to day 180 (window runs from first order)
 DAYS_PER_MONTH = 365.25 / 12  # average month length, for converting days to months
 FIXED_ENROLMENT_MONTHS = [6, 12]
+# The design we recommend at the top of experiment_design.md
+RECOMMENDED_SPLIT = "80/20"
+RECOMMENDED_MDE_PP = 0.01
+# Olist project folder (read-only), for the median repeat-order value that
+# the Olist memo used. Override with OLIST_PROJECT_DIR in .env if it moves.
+OLIST_PROJECT_DIR = Path(os.getenv("OLIST_PROJECT_DIR", "D:/Projects/olist-retention-analysis"))
+OLIST_IMPACT_CSV = OLIST_PROJECT_DIR / "outputs" / "phase4" / "q09_05_impact_second_purchase_campaign.csv"
+
+# --- Phase 7: AI memo ---
+# Provider and model names can be overridden in .env. Defaults checked against
+# the Gemini and Groq model docs in Dec 2026: gemini-3.5-flash-lite is badged
+# Stable and recommended for new projects; openai/gpt-oss-120b is a Groq
+# production model with self-serve pricing.
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+# Facts about the dataset that are not computed results but may appear in the
+# memo (documented in the dataset description, not invented)
+MEMO_CONTEXT_FACTS = {
+    "dataset_year": 2008,          # MineThatData E-Mail Analytics Challenge
+    "tracking_period_weeks": 2,    # outcomes tracked for two weeks after the email
+    "per_n_emails": 1000,          # money is reported "per 1,000 emails"
+    "confidence_level_pct": 95,    # every interval in this project is a 95% interval
+}
