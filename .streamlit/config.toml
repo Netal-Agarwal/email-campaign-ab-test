@@ -1,0 +1,4 @@
+# Light theme for everyone: the chart colours and greys were checked
+# against a white background.
+[theme]
+base = "light"

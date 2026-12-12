@@ -1,5 +1,6 @@
 # Secrets: never commit real passwords or API keys
 .env
+.streamlit/secrets.toml
 
 # Raw data: too big to commit, re-create it with src/download_data.py
 # The folder itself stays visible thanks to the .gitkeep exception
@@ -21,6 +22,7 @@ __pycache__/
 
 # Editor / OS clutter
 .vscode/
+.claude/
 .idea/
 Thumbs.db
 .DS_Store

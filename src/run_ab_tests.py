@@ -24,6 +24,8 @@ from datetime import date
 
 import numpy as np
 import pandas as pd
+from scipy import stats
+from statsmodels.stats.proportion import proportion_confint
 
 from config import (ALPHA, STRESS_TEST_COST_PER_EMAIL, ASSUMED_GROSS_MARGIN,
                     BOOTSTRAP_SEED, COMPARISONS, CONTROL, COST_SENSITIVITY, GROUPS,
@@ -106,6 +108,30 @@ def run_all_tests(raw: pd.DataFrame) -> pd.DataFrame:
     results["p_holm"] = holm_adjust(results["p_value"])
     results["significant_holm"] = results["p_holm"] < ALPHA
     return results
+
+
+# ---------- Per-group 95% intervals (for charts) ----------
+
+def group_intervals(raw: pd.DataFrame) -> dict:
+    """95% interval for each group's own rate / mean, so charts can show
+    error bars instead of numbers that look exact.
+    Rates: Wilson interval (behaves well for small rates like 0.57%).
+    Spend per customer: mean +/- t * standard error."""
+    out = {}
+    for g in GROUPS:
+        sub = raw[raw["segment"] == g]
+        n = len(sub)
+        row = {}
+        for col, metric in [("visit", "visit_rate"), ("conversion", "conversion_rate")]:
+            low, high = proportion_confint(sub[col].sum(), n, alpha=0.05, method="wilson")
+            row[metric] = {"value": sub[col].mean(), "ci_low": low, "ci_high": high}
+        se = sub["spend"].std(ddof=1) / np.sqrt(n)
+        t_crit = stats.t.ppf(0.975, n - 1)
+        mean = sub["spend"].mean()
+        row["spend_per_customer"] = {"value": mean, "ci_low": mean - t_crit * se,
+                                     "ci_high": mean + t_crit * se}
+        out[g] = row
+    return out
 
 
 # ---------- Spend per converter (descriptive) ----------
@@ -300,7 +326,8 @@ def main() -> None:
     sensitivity.to_csv(OUTPUTS_DIR / "roi_sensitivity.csv", index=False)
     spc.to_csv(OUTPUTS_DIR / "spend_per_converter_descriptive.csv", index=False)
 
-    update_results(build_results(metrics, results, spc, economics, sensitivity))
+    update_results({**build_results(metrics, results, spc, economics, sensitivity),
+                    "group_intervals": group_intervals(raw)})
 
     report = summary_markdown(results, economics, spc, sensitivity)
     (OUTPUTS_DIR / "results_summary.md").write_text(report, encoding="utf-8")

@@ -4874,5 +4874,58 @@
       "Sample sizes use Cohen's h with a normal approximation, which is standard but approximate for rates this close to zero.",
       "One primary metric (180-day repeat rate). Checking several metrics, or peeking at results before the planned end, would need a stricter significance level."
     ]
+  },
+  "group_intervals": {
+    "Mens E-Mail": {
+      "visit_rate": {
+        "value": 0.18275684047496127,
+        "ci_low": 0.17762499082168498,
+        "ci_high": 0.18800306163588704
+      },
+      "conversion_rate": {
+        "value": 0.01253109306800582,
+        "ci_low": 0.011122885010307802,
+        "ci_high": 0.014115041885257276
+      },
+      "spend_per_customer": {
+        "value": 1.422616511005773,
+        "ci_low": 1.1842128923443604,
+        "ci_high": 1.6610201296671854
+      }
+    },
+    "Womens E-Mail": {
+      "visit_rate": {
+        "value": 0.151400383410483,
+        "ci_low": 0.14665917510040702,
+        "ci_high": 0.1562667977415205
+      },
+      "conversion_rate": {
+        "value": 0.008837144059475383,
+        "ci_low": 0.007668063369361126,
+        "ci_high": 0.010182635003387489
+      },
+      "spend_per_customer": {
+        "value": 1.0772015710478329,
+        "ci_low": 0.8746023932322484,
+        "ci_high": 1.2798007488634173
+      }
+    },
+    "No E-Mail": {
+      "visit_rate": {
+        "value": 0.10616727682343002,
+        "ci_low": 0.10210165383004598,
+        "ci_high": 0.11037488981624681
+      },
+      "conversion_rate": {
+        "value": 0.005726086548390125,
+        "ci_low": 0.00479820584596141,
+        "ci_high": 0.006832169692008918
+      },
+      "spend_per_customer": {
+        "value": 0.6527893551112361,
+        "ci_low": 0.49717925815865516,
+        "ci_high": 0.8083994520638171
+      }
+    }
   }
 }
