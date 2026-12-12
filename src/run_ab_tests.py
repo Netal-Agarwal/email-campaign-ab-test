@@ -25,10 +25,11 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from config import (ALPHA, ASSUMED_COST_PER_EMAIL, ASSUMED_GROSS_MARGIN,
+from config import (ALPHA, STRESS_TEST_COST_PER_EMAIL, ASSUMED_GROSS_MARGIN,
                     BOOTSTRAP_SEED, COMPARISONS, CONTROL, COST_SENSITIVITY, GROUPS,
                     N_BOOTSTRAP, OUTPUTS_DIR, TABLE_NAME)
 from db import get_engine
+from results_store import to_builtin, update_results
 from stats_utils import (bootstrap_diff_ci, bootstrap_means, email_economics,
                          holm_adjust, two_proportion_ztest, welch_ttest)
 
@@ -123,7 +124,7 @@ def economics_table(results: pd.DataFrame) -> pd.DataFrame:
     spend = results[(results["metric"] == "spend_per_customer") & (results["group_b"] == CONTROL)]
     rows = []
     for r in spend.itertuples():
-        point = email_economics(r.abs_diff, ASSUMED_COST_PER_EMAIL, ASSUMED_GROSS_MARGIN)
+        point = email_economics(r.abs_diff, STRESS_TEST_COST_PER_EMAIL, ASSUMED_GROSS_MARGIN)
         rows.append({
             "comparison": r.comparison, "comparison_key": r.comparison_key,
             "lift_per_customer": r.abs_diff,
@@ -132,9 +133,9 @@ def economics_table(results: pd.DataFrame) -> pd.DataFrame:
             "incremental_revenue_per_1000_ci_low": r.boot_ci_low * 1000,
             "incremental_revenue_per_1000_ci_high": r.boot_ci_high * 1000,
             "net_profit_per_1000_ci_low": email_economics(
-                r.boot_ci_low, ASSUMED_COST_PER_EMAIL, ASSUMED_GROSS_MARGIN)["net_profit_per_1000"],
+                r.boot_ci_low, STRESS_TEST_COST_PER_EMAIL, ASSUMED_GROSS_MARGIN)["net_profit_per_1000"],
             "net_profit_per_1000_ci_high": email_economics(
-                r.boot_ci_high, ASSUMED_COST_PER_EMAIL, ASSUMED_GROSS_MARGIN)["net_profit_per_1000"],
+                r.boot_ci_high, STRESS_TEST_COST_PER_EMAIL, ASSUMED_GROSS_MARGIN)["net_profit_per_1000"],
         })
     return pd.DataFrame(rows)
 
@@ -154,22 +155,6 @@ def roi_sensitivity(economics: pd.DataFrame) -> pd.DataFrame:
 
 # ---------- results.json ----------
 
-def to_builtin(obj):
-    """json can't write numpy numbers; convert them to plain Python."""
-    if isinstance(obj, dict):
-        return {k: to_builtin(v) for k, v in obj.items()}
-    if isinstance(obj, list):
-        return [to_builtin(v) for v in obj]
-    if isinstance(obj, (np.bool_,)):
-        return bool(obj)
-    if isinstance(obj, np.integer):
-        return int(obj)
-    if isinstance(obj, (float, np.floating)):
-        # NaN (e.g. no bootstrap CI for a z-test row) is not valid JSON: use null
-        return None if np.isnan(obj) else float(obj)
-    return obj
-
-
 def build_results(metrics, results, spc, economics, sensitivity) -> dict:
     sanity = json.loads((OUTPUTS_DIR / "sanity_checks.json").read_text(encoding="utf-8"))
     return to_builtin({
@@ -185,10 +170,15 @@ def build_results(metrics, results, spc, economics, sensitivity) -> dict:
             "bootstrap_seed": BOOTSTRAP_SEED,
         },
         "assumptions": {
-            "cost_per_email": {"value": ASSUMED_COST_PER_EMAIL, "unit": "USD per email",
-                               "source": "ASSUMED, not in the data; set in src/config.py"},
             "gross_margin": {"value": ASSUMED_GROSS_MARGIN, "unit": "share of revenue",
                              "source": "ASSUMED, not in the data; set in src/config.py"},
+            "stress_test_cost_per_email": {
+                "value": STRESS_TEST_COST_PER_EMAIL, "unit": "USD per email",
+                "source": "ASSUMED, not in the data; set in src/config.py",
+                "note": "Deliberately pessimistic stress test; typical bulk email costs are "
+                        "far lower. Lead with break-even cost and the sensitivity range."},
+            "cost_sensitivity_range": {"values": COST_SENSITIVITY, "unit": "USD per email",
+                                       "source": "ASSUMED range for the ROI sensitivity table"},
         },
         "sanity_checks": {
             "srm_p_value": sanity["srm"]["p_value"],
@@ -203,6 +193,10 @@ def build_results(metrics, results, spc, economics, sensitivity) -> dict:
             "note": SPEND_PER_CONVERTER_NOTE,
             "by_group": spc.set_index("experiment_group")["spend_per_converter"].to_dict(),
         },
+        "economics_note": (
+            "Lead with breakeven_cost_margin_basis (depends only on the assumed margin) and "
+            "roi_sensitivity. Fields gross profit / email cost / net profit / roi in 'economics' "
+            "use the pessimistic stress-test cost per email."),
         "economics": {r["comparison_key"]: r for r in economics.to_dict(orient="records")},
         "roi_sensitivity": sensitivity.to_dict(orient="records"),
     })
@@ -220,10 +214,12 @@ def fmt_metric(metric: str, x: float) -> str:
     return money(x, 4) if metric == "spend_per_customer" else f"{x:.2%}"
 
 
-def summary_markdown(results, economics, spc) -> str:
+def summary_markdown(results, economics, spc, sensitivity) -> str:
     lines = ["# Phase 4: test results", "",
              "_Generated by src/run_ab_tests.py. Full detail in outputs/results.json._", "",
-             f"Significance judged on Holm-adjusted p-values at {ALPHA} across {len(results)} tests.", "",
+             f"Significance judged on Holm-adjusted p-values at {ALPHA} across {len(results)} tests. "
+             "A p-value is the probability of seeing a difference at least this large if the "
+             "email truly had no effect; the confidence interval shows how big the effect is.", "",
              "| comparison | metric | A | B | difference (95% CI) | relative lift (95% CI) | p | p (Holm) | significant |",
              "|---|---|---|---|---|---|---|---|---|"]
     for r in results.itertuples():
@@ -244,19 +240,48 @@ def summary_markdown(results, economics, spc) -> str:
     lines += [f"| {r.experiment_group} | {r.conversions} | {money(r.spend_per_converter)} |"
               for r in spc.itertuples()]
 
-    lines += ["", "## Economics per 1,000 emails (vs no email)", "",
-              f"**Assumed** cost per email: ${ASSUMED_COST_PER_EMAIL:.2f}; "
-              f"**assumed** gross margin: {ASSUMED_GROSS_MARGIN:.0%}. Neither is in the data.", "",
-              "| comparison | incremental revenue (95% CI) | gross profit | email cost | net profit (95% CI) | ROI | break-even cost/email (revenue) | break-even cost/email (margin) |",
-              "|---|---|---|---|---|---|---|---|"]
+    lines += economics_markdown(economics, sensitivity)
+    return "\n".join(lines) + "\n"
+
+
+def economics_markdown(economics, sensitivity) -> list[str]:
+    """Lead with break-even (margin assumption only), then the sensitivity
+    range, and only then the pessimistic single-cost stress test."""
+    lines = ["", "## Is it worth sending? (vs no email)", "",
+             f"Cost and margin are not in the data. Gross margin is **assumed** at "
+             f"{ASSUMED_GROSS_MARGIN:.0%}.", "",
+             "### Break-even cost per email", "",
+             "The most one email can cost before sending stops paying for itself.", ""]
     for r in economics.itertuples():
         lines.append(
-            f"| {r.comparison} | {money(r.incremental_revenue_per_1000)} "
-            f"({money(r.incremental_revenue_per_1000_ci_low)} to {money(r.incremental_revenue_per_1000_ci_high)}) | "
-            f"{money(r.incremental_gross_profit_per_1000)} | {money(r.email_cost_per_1000)} | "
-            f"{money(r.net_profit_per_1000)} ({money(r.net_profit_per_1000_ci_low)} to {money(r.net_profit_per_1000_ci_high)}) | "
-            f"{r.roi:.0%} | {money(r.breakeven_cost_revenue_basis, 4)} | {money(r.breakeven_cost_margin_basis, 4)} |")
-    return "\n".join(lines) + "\n"
+            f"- {r.comparison}: at an assumed {ASSUMED_GROSS_MARGIN:.0%} margin, it pays for itself "
+            f"at any email cost below **{money(r.breakeven_cost_margin_basis, 4)}** "
+            f"(revenue basis, ignoring margin: {money(r.breakeven_cost_revenue_basis, 4)}). "
+            f"Incremental revenue per 1,000 emails: {money(r.incremental_revenue_per_1000)} "
+            f"(95% CI {money(r.incremental_revenue_per_1000_ci_low)} to "
+            f"{money(r.incremental_revenue_per_1000_ci_high)}).")
+
+    costs = sorted(sensitivity["assumed_cost_per_email"].unique())
+    lines += ["", "### ROI across assumed email costs", "",
+              "| comparison | " + " | ".join(money(c) for c in costs) + " |",
+              "|---|" + "---|" * len(costs)]
+    for comp, grp in sensitivity.groupby("comparison", sort=False):
+        grp = grp.set_index("assumed_cost_per_email").loc[costs]
+        cells = [f"{r.roi:.0%} ({money(r.net_profit_per_1000)} per 1,000)" for r in grp.itertuples()]
+        lines.append(f"| {comp} | " + " | ".join(cells) + " |")
+
+    lines += ["", f"### Pessimistic stress test: {money(STRESS_TEST_COST_PER_EMAIL)} per email", "",
+              "This cost is deliberately high (typical bulk email costs are far lower), "
+              "so treat it as a worst case, not the expected outcome.", "",
+              "| comparison | gross profit per 1,000 | email cost per 1,000 | net profit per 1,000 (95% CI) | ROI |",
+              "|---|---|---|---|---|"]
+    for r in economics.itertuples():
+        lines.append(
+            f"| {r.comparison} | {money(r.incremental_gross_profit_per_1000)} | "
+            f"{money(r.email_cost_per_1000)} | {money(r.net_profit_per_1000)} "
+            f"({money(r.net_profit_per_1000_ci_low)} to {money(r.net_profit_per_1000_ci_high)}) | "
+            f"{r.roi:.0%} |")
+    return lines
 
 
 def main() -> None:
@@ -275,10 +300,9 @@ def main() -> None:
     sensitivity.to_csv(OUTPUTS_DIR / "roi_sensitivity.csv", index=False)
     spc.to_csv(OUTPUTS_DIR / "spend_per_converter_descriptive.csv", index=False)
 
-    payload = build_results(metrics, results, spc, economics, sensitivity)
-    (OUTPUTS_DIR / "results.json").write_text(json.dumps(payload, indent=2, allow_nan=False), encoding="utf-8")
+    update_results(build_results(metrics, results, spc, economics, sensitivity))
 
-    report = summary_markdown(results, economics, spc)
+    report = summary_markdown(results, economics, spc, sensitivity)
     (OUTPUTS_DIR / "results_summary.md").write_text(report, encoding="utf-8")
     print(report)
 

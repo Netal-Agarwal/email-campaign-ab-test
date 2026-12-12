@@ -52,7 +52,29 @@ BOOTSTRAP_SEED = 42
 # --- Business ASSUMPTIONS (not in the data; change them to suit) ---
 # The dataset has no cost or margin information. These are placeholders
 # so the ROI maths can be shown; every output labels them as assumed.
-ASSUMED_COST_PER_EMAIL = 0.10   # dollars per email sent (creative, platform, list costs)
-ASSUMED_GROSS_MARGIN = 0.40     # share of revenue kept after cost of goods
+#
+# Headline framing = break-even cost per email (depends only on the margin)
+# plus ROI across COST_SENSITIVITY. The single cost below is a deliberately
+# PESSIMISTIC stress test: typical bulk email costs are far lower.
+ASSUMED_GROSS_MARGIN = 0.40          # share of revenue kept after cost of goods
+STRESS_TEST_COST_PER_EMAIL = 0.10    # pessimistic dollars per email, stress test only
 # Range of email costs for the ROI sensitivity table
 COST_SENSITIVITY = [0.01, 0.05, 0.10, 0.25, 0.50]
+
+# --- Phase 5: segments and targeting ---
+# Segment dimension name -> column in the v_customers view
+SEGMENT_DIMENSIONS = {
+    "zip_code": "zip_code",
+    "channel": "channel",
+    "history_segment": "history_segment",
+    "past_buyer_type": "past_buyer_type",
+    "newbie": "newbie_label",
+    "recency_bucket": "recency_bucket",
+}
+# A segment estimate is flagged unreliable if any arm has fewer conversions
+# than this (rule of thumb, not a law of statistics)
+MIN_CONVERSIONS_PER_ARM = 30
+# Random 50/50 split: choose targets on one half, judge them on the other
+SPLIT_SEED = 2008
+N_BOOTSTRAP_POLICY = 1_000
+POLICY_BOOTSTRAP_SEED = 7

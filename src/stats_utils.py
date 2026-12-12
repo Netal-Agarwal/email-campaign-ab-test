@@ -81,8 +81,15 @@ def two_proportion_ztest(x_a: int, n_a: int, x_b: int, n_b: int) -> dict:
 
     # Relative lift CI via the log of the ratio p_a / p_b (a standard
     # "risk ratio" interval); the log scale makes the interval behave better
-    se_log_ratio = np.sqrt((1 - p_a) / (n_a * p_a) + (1 - p_b) / (n_b * p_b))
-    log_ratio = np.log(p_a / p_b)
+    # (only defined when both groups have at least one success)
+    if x_a > 0 and x_b > 0:
+        se_log_ratio = np.sqrt((1 - p_a) / (n_a * p_a) + (1 - p_b) / (n_b * p_b))
+        log_ratio = np.log(p_a / p_b)
+        rel_lift = p_a / p_b - 1
+        rel_low = np.exp(log_ratio - Z_95 * se_log_ratio) - 1
+        rel_high = np.exp(log_ratio + Z_95 * se_log_ratio) - 1
+    else:
+        rel_lift = rel_low = rel_high = float("nan")
 
     return {
         "rate_a": p_a,
@@ -90,9 +97,9 @@ def two_proportion_ztest(x_a: int, n_a: int, x_b: int, n_b: int) -> dict:
         "abs_diff": diff,
         "abs_ci_low": diff - Z_95 * se_diff,
         "abs_ci_high": diff + Z_95 * se_diff,
-        "rel_lift": p_a / p_b - 1,
-        "rel_ci_low": np.exp(log_ratio - Z_95 * se_log_ratio) - 1,
-        "rel_ci_high": np.exp(log_ratio + Z_95 * se_log_ratio) - 1,
+        "rel_lift": rel_lift,
+        "rel_ci_low": rel_low,
+        "rel_ci_high": rel_high,
         "statistic": z,
         "p_value": p_value,
     }
@@ -168,6 +175,17 @@ def holm_adjust(p_values) -> np.ndarray:
     before it. Controls the chance of even one false positive in the family.
     """
     _, adjusted, _, _ = multipletests(p_values, method="holm")
+    return adjusted
+
+
+def bh_adjust(p_values) -> np.ndarray:
+    """Benjamini-Hochberg correction.
+
+    Gentler than Holm: instead of guarding against even one false positive,
+    it controls the expected SHARE of false positives among the results we
+    call significant (the false discovery rate). Common for exploratory work.
+    """
+    _, adjusted, _, _ = multipletests(p_values, method="fdr_bh")
     return adjusted
 
 

@@ -123,3 +123,18 @@ def test_email_economics_simple_numbers():
     assert e["net_profit_per_1000"] == pytest.approx(100)
     assert e["roi"] == pytest.approx(1.0)
     assert e["breakeven_cost_margin_basis"] == pytest.approx(0.20)
+
+
+# ---------- Benjamini-Hochberg ----------
+
+def test_bh_by_hand():
+    # sorted p: 0.01, 0.02, 0.04 with m = 3 -> 0.01*3/1, 0.02*3/2, 0.04*3/3
+    # = 0.03, 0.03, 0.04 (each kept no larger than the one after it)
+    from stats_utils import bh_adjust
+    assert bh_adjust([0.04, 0.01, 0.02]) == pytest.approx([0.04, 0.03, 0.03])
+
+
+def test_ztest_handles_zero_successes_without_crashing():
+    res = two_proportion_ztest(5, 100, 0, 100)
+    assert np.isnan(res["rel_lift"])
+    assert res["abs_diff"] == pytest.approx(0.05)
