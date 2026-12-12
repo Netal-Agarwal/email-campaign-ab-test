@@ -78,3 +78,14 @@ MIN_CONVERSIONS_PER_ARM = 30
 SPLIT_SEED = 2008
 N_BOOTSTRAP_POLICY = 1_000
 POLICY_BOOTSTRAP_SEED = 7
+
+# --- Phase 6: designing an Olist second-purchase test ---
+# Baselines and inflow are NOT typed here: they are read from
+# outputs/olist_baseline.json (computed by src/olist_baseline.py).
+DESIGN_POWER = 0.80                       # chance of detecting the MDE if it is real
+DESIGN_MDES_PP = [0.005, 0.01, 0.02, 0.05]  # absolute uplifts: +0.5, +1, +2, +5 points
+# Campaign share of enrolled customers (the rest is the hold-out)
+DESIGN_SPLITS = {"50/50": 0.50, "80/20": 0.80, "90/10": 0.90}
+FOLLOW_UP_DAYS = 150          # day-30 contact to day 180 (window runs from first order)
+DAYS_PER_MONTH = 365.25 / 12  # average month length, for converting days to months
+FIXED_ENROLMENT_MONTHS = [6, 12]

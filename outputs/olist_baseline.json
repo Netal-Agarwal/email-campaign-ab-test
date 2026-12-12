@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "read_only_session": "on",
+    "all_customers_180d_n": 56188,
+    "all_customers_180d_repeat_rate": 0.019790702641133338,
+    "promising_segment_size": 14533,
+    "high_value_threshold": 109.9,
+    "highest_value_with_m_score_3": 109.9
+  },
+  "baseline": {
+    "cohort_customers_180d": 56188,
+    "high_value_first_day_customers": 21915,
+    "high_value_repeat_rate_180d_no_day30_filter": 0.02007757243896874,
+    "high_value_repeated_by_day30": 134,
+    "eligible_customers": 21781,
+    "eligible_repeaters_day31_to_180": 306,
+    "eligible_repeat_rate_180d": 0.014048941738212204
+  },
+  "inflow": {
+    "months": "2017-01 to 2018-07",
+    "n_months": 19,
+    "mean_per_month_all": 1806.9473684210527,
+    "mean_per_month_recent": 2562.0,
+    "recent_months": "last 6 months (2018-02 to 2018-07)",
+    "min_month": 308,
+    "max_month": 2770
+  },
+  "definitions": {
+    "contact_day": 30,
+    "repeat_window_days_from_first_order": 180,
+    "cohort": "first purchase 2017-01-01 to 2018-03-04 (Olist eligible_180d)"
+  }
+}
