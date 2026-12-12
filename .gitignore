@@ -1,0 +1,26 @@
+# Secrets: never commit real passwords or API keys
+.env
+
+# Raw data: too big to commit, re-create it with src/download_data.py
+# The folder itself stays visible thanks to the .gitkeep exception
+data/raw/*
+!data/raw/.gitkeep
+
+# Private notes (interview prep etc.)
+private/
+
+# Python virtual environment and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor / OS clutter
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,21 @@
+# Data handling and statistics
+pandas>=2.0,<3.0
+numpy>=1.24,<3.0
+scipy>=1.11
+statsmodels>=0.14.2
+
+# PostgreSQL access
+SQLAlchemy>=2.0
+psycopg2-binary>=2.9
+
+# Config, downloads
+python-dotenv>=1.0
+requests>=2.31
+
+# App and AI memo
+streamlit>=1.30
+google-genai>=1.0
+groq>=0.9
+
+# Tests
+pytest>=7.4
